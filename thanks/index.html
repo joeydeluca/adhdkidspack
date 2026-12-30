@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thank You | ADHD Kids Pack</title>
+<meta name="description" content="Your ADHD Kids Pack is on its way by email.">
+<link rel="canonical" href="https://adhdkidspack.com/thanks/">
+<meta property="og:title" content="Thank You | ADHD Kids Pack">
+<meta property="og:description" content="Your ADHD Kids Pack is on its way by email.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adhdkidspack.com/thanks/">
+<meta name="twitter:card" content="summary">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1c2430;background:#f7f5f0;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:20px 18px 60px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{font-weight:800;font-size:19px;color:#14532d}.logo span{color:#b45309}
+a{color:#14532d}h1{font-size:32px;line-height:1.15;margin:14px 0 10px}h2{font-size:22px;margin:28px 0 8px}h3{font-size:17px;margin:18px 0 6px}
+.lede{font-size:18px;color:#3c4656}.card{background:#fff;border:1px solid #e3ded2;border-radius:14px;padding:20px;margin:16px 0}
+.cta{display:inline-block;background:#14532d;color:#fff!important;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:10px;font-size:17px;border:0;cursor:pointer}
+.cta.alt{background:#fff;color:#14532d!important;border:2px solid #14532d}
+.price{font-size:30px;font-weight:800}.small{font-size:13px;color:#5b6575}
+ul.check{list-style:none;padding:0}ul.check li{padding:6px 0 6px 28px;position:relative}
+ul.check li:before{content:"✓";position:absolute;left:2px;color:#14532d;font-weight:800}
+label{display:block;font-weight:600;margin:12px 0 4px}input[type=text],input[type=email],textarea,select{width:100%;padding:11px;border:1px solid #c9c2b2;border-radius:8px;font-size:16px;background:#fff}
+textarea.letter{min-height:340px;font-family:Georgia,serif;font-size:15px;white-space:pre-wrap}
+.note{background:#fff7e6;border:1px solid #ecd9a8;border-radius:10px;padding:14px 16px;margin:16px 0}
+footer{border-top:1px solid #e3ded2;margin-top:36px;padding-top:16px;font-size:13px;color:#5b6575}
+nav.pages a{display:inline-block;margin:4px 10px 4px 0;font-weight:600}
+.acc label{font-weight:400;display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #f0ebdd}
+.acc input{margin-top:4px;width:18px;height:18px;flex:none}
+@media print{header.top,.noprint,footer{display:none}body{background:#fff}.card{border:0}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Thank You | ADHD Kids Pack","description":"Your ADHD Kids Pack is on its way by email.","url":"https://adhdkidspack.com/thanks/"}</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EEL1578QMR"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-EEL1578QMR');
+(function(){var p=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign'].forEach(function(k){if(p.get(k))sessionStorage.setItem('mr_'+k,p.get(k));});})();
+function mrEvent(name,extra){var d={product:'adhd_kids_pack',page:location.pathname};['utm_source','utm_medium','utm_campaign'].forEach(function(k){var v=sessionStorage.getItem('mr_'+k);if(v)d[k]=v;});if(extra)for(var k in extra)d[k]=extra[k];gtag('event',name,d);}
+function mrEmail(form){
+  var email=form.email.value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){alert('Please enter a valid email address.');return false;}
+  mrEvent('email_signup',{method:'mailto'});
+  var subject=encodeURIComponent('ADHD Kids Pack free sample');
+  var body=encodeURIComponent('Please send me the free sample checklist and letter. My email is '+email+'.');
+  document.getElementById('email-done').style.display='block';
+  window.location.href='mailto:uglyschmucks@gmail.com?subject='+subject+'&body='+body;
+  return false;
+}
+function mrCheckout(){mrEvent('checkout_started',{value:29,currency:'USD'});gtag('event','begin_checkout',{currency:'USD',value:29,items:[{item_id:'adhd-kids-pack',item_name:'ADHD Kids Pack',price:29,quantity:1}]});return true;}
+function mrCopy(id){var t=document.getElementById(id);t.select();document.execCommand('copy');mrEvent('sample_downloaded',{method:'copy'});alert('Copied. Paste it into your email or document and edit before sending.');}
+</script>
+
+</head><body><div class="wrap">
+<header class="top"><div class="logo">Meeting <span>Ready</span> Pack</div><a href="../#buy" class="noprint">Get the pack</a></header>
+
+<script>
+mrEvent('pack_viewed',{page_type:'thanks'});
+if(!sessionStorage.getItem('mr_purchase_fired')){
+  sessionStorage.setItem('mr_purchase_fired','1');
+  var txn=new URLSearchParams(location.search).get('tx')||('mr-'+Date.now());
+  gtag('event','purchase',{transaction_id:txn,currency:'USD',value:29,items:[{item_id:'adhd-kids-pack',item_name:'ADHD Kids Pack',price:29,quantity:1}]});
+  mrEvent('purchase_return',{value:29,currency:'USD'});
+}
+</script>
+<h1>Thank you. Your pack is on its way.</h1>
+<p class="lede">We email the ADHD Kids Pack to your PayPal email address within 24 hours, usually the same day.</p>
+<div class="card">
+<p><strong>Not arrived after 24 hours?</strong> Check spam, then email uglyschmucks@gmail.com with your PayPal receipt and we will resend it.</p>
+<p><strong>Changed your mind?</strong> 14-day money-back guarantee. Email us and we refund you.</p>
+<p>While you wait, start with the free tools:</p>
+<nav class="pages">
+<a href="../iep-request-letter-adhd/">IEP letter</a>
+<a href="../504-accommodations-adhd/">504 list</a>
+<a href="../iprc-request-letter-ontario/">IPRC letter</a>
+</nav>
+</div>
+
+
+<footer>
+<p><strong>ADHD Kids Pack</strong> is educational information and fill-in templates for parents. It is not medical advice, not legal advice, and not a diagnosis or treatment. School processes vary by state, province, district, and board. For disputes or complex cases, consider a local advocate or lawyer.</p>
+<nav class="pages">
+<a href="../">The pack</a>
+<a href="../iep-request-letter-adhd/">IEP request letter (US)</a>
+<a href="../504-accommodations-adhd/">504 accommodations list</a>
+<a href="../iprc-request-letter-ontario/">IPRC request letter (Ontario)</a>
+</nav>
+<p>Questions or refunds: uglyschmucks@gmail.com</p>
+</footer>
+
+</div></body></html>
