@@ -15,11 +15,11 @@
 
 
 <style>
-:root{--navy:#1B2A4A;--amber:#F2A93B;--cream:#FFF8EC;--ink:#1B2A4A;--mut:#5A6577}
+:root{--navy:#1B2A4A;--amber:#F2A93B;--cream:#FFF8EC;--ink:#1B2A4A;--mut:#3F4C63;color-scheme:only light}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
 .wrap{max-width:980px;margin:0 auto;padding:0 18px 90px}
 header.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:12px;flex-wrap:wrap}
-.logo{font-weight:900;font-size:21px;color:var(--navy)}.logo span{color:#D98A12}
+.logo{font-weight:900;font-size:21px;color:var(--navy)}.logo span{color:#8A5200}
 .loc-switch{display:flex;background:#fff;border:2px solid #E8DFC9;border-radius:999px;padding:3px}
 .loc-switch button{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer;color:var(--mut);font-size:14px}
 .loc-switch button.on{background:var(--navy);color:#fff}
@@ -27,7 +27,7 @@ header.top{display:flex;justify-content:space-between;align-items:center;padding
 .hero:after{content:"✓";position:absolute;right:18px;top:-28px;font-size:170px;color:rgba(242,169,59,.18);font-weight:900}
 .eyebrow{color:var(--amber);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
 h1{font-size:40px;line-height:1.08;margin:10px 0}h2{font-size:27px;margin:34px 0 10px}h3{font-size:18px}
-.lede{font-size:19px;color:#E7ECF5;max-width:640px}
+.lede{font-size:19px;color:var(--ink);max-width:640px}.hero .lede{color:#E7ECF5}
 .cta{display:inline-block;background:var(--amber);color:var(--navy)!important;text-decoration:none;font-weight:900;padding:16px 24px;border-radius:12px;font-size:17px;border:0;cursor:pointer}
 .cta.alt{background:#fff;color:var(--navy)!important;border:2px solid var(--navy)}
 .cta.ghost{background:transparent;color:#fff!important;border:2px solid #fff}
@@ -36,7 +36,7 @@ h1{font-size:40px;line-height:1.08;margin:10px 0}h2{font-size:27px;margin:34px 0
 .card{background:#fff;border:1px solid #E8DFC9;border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 6px 24px rgba(27,42,74,.06)}
 .preview{background:#fff;color:var(--ink);border-radius:16px;padding:20px;transform:rotate(-1deg);box-shadow:0 14px 34px rgba(0,0,0,.25)}
 .preview h4{margin:0 0 10px}.preview li{margin:7px 0}
-ul.check{list-style:none;padding:0}ul.check li{padding:7px 0 7px 30px;position:relative}ul.check li:before{content:"✓";position:absolute;left:2px;color:#D98A12;font-weight:900}
+ul.check{list-style:none;padding:0}ul.check li{padding:7px 0 7px 30px;position:relative}ul.check li:before{content:"✓";position:absolute;left:2px;color:#8A5200;font-weight:900}
 .price{font-size:38px;font-weight:900}.small{font-size:13px;color:var(--mut)}
 label{display:block;font-weight:700;margin:12px 0 4px}input,textarea,select{width:100%;padding:12px;border:1px solid #C9C2B2;border-radius:9px;font-size:16px;background:#fff}
 textarea.letter{min-height:340px;font-family:Georgia,serif}
@@ -50,6 +50,7 @@ nav.pages a{margin-right:12px;font-weight:700;color:var(--navy)}
 [data-loc]{display:none}body.loc-us [data-loc="us"],body.loc-on [data-loc="on"],body.loc-ca [data-loc="ca"]{display:block}
 body.loc-us span[data-loc="us"],body.loc-on span[data-loc="on"],body.loc-ca span[data-loc="ca"]{display:inline}
 @media print{.sticky,header.top,footer,.noprint{display:none}body{background:#fff}}
+/*contrast-fix*/body,p,li,h1,h2,h3,h4,label,summary,details,.card,.note,.q,.trust span{color:var(--ink)}.hero,.hero p,.hero h1,.hero li{color:#fff}.hero .lede{color:#E7ECF5}.small,footer{color:#3F4C63}input,textarea,select{color:#1B2A4A;background:#fff}a{color:#8A5200}.hero a.cta{color:var(--navy)!important}.sticky b{color:#fff}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"IPRC Request Letter Ontario (Free Template)","description":"Free fill-in IPRC request letter for Ontario parents. Generate, copy, and send to the principal. Stores nothing.","url":"https://adhdkidspack.com/iprc-request-letter-ontario/"}</script>
 
@@ -59,13 +60,13 @@ body.loc-us span[data-loc="us"],body.loc-on span[data-loc="on"],body.loc-ca span
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());gtag('config','G-J7N62H3L1K');
 (function(){var p=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign'].forEach(function(k){if(p.get(k))sessionStorage.setItem('mr_'+k,p.get(k));});})();
-function mrLoc(){return localStorage.getItem('akp_loc')||''}
+function mrLoc(){return localStorage.getItem('akp_loc_v2')||''}
 function mrEvent(name,extra){var d={product:'adhd_kids_pack',page:location.pathname,location:mrLoc()};['utm_source','utm_medium','utm_campaign'].forEach(function(k){var v=sessionStorage.getItem('mr_'+k);if(v)d[k]=v;});if(extra)for(var k in extra)d[k]=extra[k];gtag('event',name,d);}
-function setLoc(loc,src){localStorage.setItem('akp_loc',loc);document.body.className='loc-'+loc;document.querySelectorAll('.loc-switch button').forEach(function(b){b.classList.toggle('on',b.dataset.locbtn===loc)});mrEvent('location_selected',{location:loc,source:src||'switcher'});}
+function setLoc(loc,src){localStorage.setItem('akp_loc_v2',loc);document.body.className='loc-'+loc;document.querySelectorAll('.loc-switch button').forEach(function(b){b.classList.toggle('on',b.dataset.locbtn===loc)});mrEvent('location_selected',{location:loc,source:src||'switcher'});}
 function initLoc(force){
  var saved=mrLoc(), tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').toLowerCase(), langs=(navigator.languages||[navigator.language||'']).join(',').toLowerCase();
  var guess='us';
- if(/toronto/.test(tz)) guess='on';
+ if(/toronto|thunder_bay/.test(tz)) guess='on';
  else if(/vancouver|edmonton|winnipeg|halifax|st_johns|regina|whitehorse|yellowknife|iqaluit|moncton|blanc-sablon|creston|dawson|inuvik|rankin|resolute|swift_current|fort_nelson/.test(tz)) guess='ca';
  else if(langs.indexOf('en-ca')>-1||langs.indexOf('fr-ca')>-1) guess='ca';
  guess=force||saved||guess;
@@ -92,7 +93,7 @@ function mrCopy(id){var t=document.getElementById(id);t.select();document.execCo
 </head><body><div class="wrap">
 <header class="top"><div class="logo">ADHD Kids <span>Pack</span></div><div class="loc-switch" role="group" aria-label="Choose your location"><button data-locbtn="us" onclick="setLoc('us')">🇺🇸 United States</button><button data-locbtn="on" onclick="setLoc('on')">🇨🇦 Ontario</button><button data-locbtn="ca" onclick="setLoc('ca')">Other province</button></div><a href="../#buy" class="noprint"><b>Get the $29 pack</b></a></header>
 
-<script>initLoc('on');mrEvent('pack_viewed',{page_type:'iprc_letter'});</script>
+<script>initLoc();mrEvent('pack_viewed',{page_type:'iprc_letter'});</script>
 <h1>IPRC request letter for Ontario parents</h1>
 <p class="lede">In Ontario, a written request to the principal starts the IPRC process. The board must respond with an acknowledgement, a parent guide, and an approximate meeting time. Fill this in, copy it, and keep a dated copy.</p>
 <div class="note">Template only, not legal advice. Ontario has no ADHD exceptionality category, and an IEP can exist without IPRC identification. Ask the school about both. Processes vary by board.</div>
