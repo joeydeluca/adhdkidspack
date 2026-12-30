@@ -132,6 +132,7 @@ function mrCopy(id){var t=document.getElementById(id);t.select();document.execCo
 
 <div class="card" data-loc="ca"><h3>🇨🇦 Other provinces coming soon</h3><p>School processes differ by province, so we are building each one properly instead of guessing. Tell us your province and email, and we will notify you at launch. No child data, ever.</p>
 <form onsubmit="return mrEmail(this)"><label>Province</label><input type="text" name="province" placeholder="e.g. British Columbia" oninput="sessionStorage.setItem('akp_province',this.value)"><label>Your email</label><input type="email" name="email" required placeholder="you@example.com"><p><button class="cta" type="submit">Notify me at launch</button></p></form></div>
+<div class="card"><h3>🧭 Not sure yet? Free ADHD signal check</h3><p>3 minutes, plain English. Low, moderate, or strong signal, plus next steps. Preliminary only, not a diagnosis. Stores nothing.</p><p><a class="cta alt" href="adhd-test-kids/">Take the free check</a></p></div>
 <div class="card" id="sample"><h3>Free sample first</h3>
 <p data-loc="us">Get the 504 accommodation checklist and IEP request letter free.</p>
 <p data-loc="on">Get the Ontario accommodation checklist and IPRC request letter free.</p>
@@ -183,7 +184,7 @@ function mrCopy(id){var t=document.getElementById(id);t.select();document.execCo
 <a class="cta alt" target="_blank" rel="noopener" onclick="mrEvent('share',{method:'x'})" href="https://twitter.com/intent/tweet?text=ADHD%20Kids%20Pack:%20Walk%20Into%20the%20School%20Meeting%20Prepared&url=https://adhdkidspack.com/%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dshare">X</a>
 <button class="cta alt" onclick="navigator.clipboard&&navigator.clipboard.writeText('https://adhdkidspack.com/?utm_source=copy&utm_medium=social&utm_campaign=share');mrEvent('share',{method:'copy'});alert('Link copied')">Copy link</button></p></div>
 <footer><p><strong>ADHD Kids Pack</strong> is educational information and fill-in templates. Not medical advice, not legal advice, not a diagnosis or treatment. Processes vary by state, province, district, and board.</p>
-<nav class="pages"><a href="./">The pack</a><span data-loc="us"><a href="iep-request-letter-adhd/">IEP letter</a><a href="504-accommodations-adhd/">504 checklist</a></span><span data-loc="on"><a href="iprc-request-letter-ontario/">IPRC letter</a></span></nav>
+<nav class="pages"><a href="./">The pack</a><a href="adhd-test-kids/">ADHD signal check</a><span data-loc="us"><a href="iep-request-letter-adhd/">IEP letter</a><a href="504-accommodations-adhd/">504 checklist</a></span><span data-loc="on"><a href="iprc-request-letter-ontario/">IPRC letter</a></span></nav>
 <p>Questions or refunds: support@adhdkidspack.com</p></footer>
 </div>
 <div class="sticky"><b>Free sample, then $29 pack</b><a class="cta" href="#buy">Get prepared</a></div>
