@@ -1,7 +1,12 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ADHD Kids Pack: Walk Into the School Meeting Prepared</title>
-<meta name="description" content="Letters, observation log, accommodation menu and meeting agenda for parents of kids with ADHD. Pick US or Ontario, get only your path. $29 one time, no account, nothing stored.">
-<link rel="canonical" href="https://adhdkidspack.com/"><meta property="og:title" content="ADHD Kids Pack"><meta property="og:description" content="Walk into the school meeting prepared. $29 one time, no account, stores no child data."><meta property="og:type" content="website"><meta property="og:url" content="https://adhdkidspack.com/">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADHD Kids Pack: Walk Into the School Meeting Prepared</title><meta name="description" content="The school meeting is coming. Free letter and checklist in 2 minutes, no diagnosis needed to ask in writing. US or Ontario path. $29 pack, no account, stores no child data.">
+<link rel="canonical" href="https://adhdkidspack.com/">
+<meta property="og:title" content="ADHD Kids Pack: Walk Into the School Meeting Prepared"><meta property="og:description" content="The school meeting is coming. Free letter and checklist in 2 minutes, no diagnosis needed to ask in writing. US or Ontario path. $29 pack, no account, stores no child data."><meta property="og:type" content="website"><meta property="og:url" content="https://adhdkidspack.com/"><meta property="og:image" content="https://adhdkidspack.com/og.svg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="ADHD Kids Pack">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ADHD Kids Pack: Walk Into the School Meeting Prepared"><meta name="twitter:description" content="The school meeting is coming. Free letter and checklist in 2 minutes, no diagnosis needed to ask in writing. US or Ontario path. $29 pack, no account, stores no child data."><meta name="twitter:image" content="https://adhdkidspack.com/og.svg">
+<meta name="pinterest-rich-pin" content="true"><meta property="article:author" content="ADHD Kids Pack">
+
+
+
+
 <style>
 :root{--navy:#1B2A4A;--amber:#F2A93B;--cream:#FFF8EC;--ink:#1B2A4A;--mut:#5A6577}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
@@ -48,7 +53,7 @@ function mrLoc(){return localStorage.getItem('akp_loc')||''}
 function mrEvent(name,extra){var d={product:'adhd_kids_pack',page:location.pathname,location:mrLoc()};['utm_source','utm_medium','utm_campaign'].forEach(function(k){var v=sessionStorage.getItem('mr_'+k);if(v)d[k]=v;});if(extra)for(var k in extra)d[k]=extra[k];gtag('event',name,d);}
 function setLoc(loc,src){localStorage.setItem('akp_loc',loc);document.body.className='loc-'+loc;document.querySelectorAll('.loc-switch button').forEach(function(b){b.classList.toggle('on',b.dataset.locbtn===loc)});mrEvent('location_selected',{location:loc,source:src||'switcher'});}
 function initLoc(force){
- var saved=mrLoc(), tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||''), langs=(navigator.languages||[navigator.language||'']).join(',').toLowerCase();
+ var saved=mrLoc(), tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').toLowerCase(), langs=(navigator.languages||[navigator.language||'']).join(',').toLowerCase();
  var guess='us';
  if(/toronto/.test(tz)) guess='on';
  else if(/vancouver|edmonton|winnipeg|halifax|st_johns|regina|whitehorse|yellowknife|iqaluit|moncton|blanc-sablon|creston|dawson|inuvik|rankin|resolute|swift_current|fort_nelson/.test(tz)) guess='ca';
@@ -70,11 +75,11 @@ function initLoc(force){
   }).catch(function(){});
  }
 }
-function mrEmail(form){var email=form.email.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){alert('Please enter a valid email address.');return false;}mrEvent('email_signup',{method:'mailto'});var s=encodeURIComponent('ADHD Kids Pack free sample ('+(mrLoc()==='on'?'Ontario':mrLoc()==='ca'?'Other province':'US')+')');var b=encodeURIComponent('Please send me the free sample checklist and letter. My email is '+email+'. Location: '+(mrLoc()==='on'?'Ontario':mrLoc()==='ca'?'Other province':'US')+'.');document.getElementById('email-done').style.display='block';window.location.href='mailto:uglyschmucks@gmail.com?subject='+s+'&body='+b;return false;}
+function mrEmail(form){var email=form.email.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){alert('Please enter a valid email address.');return false;}mrEvent('email_signup',{method:'mailto'});var s=encodeURIComponent('ADHD Kids Pack free sample ('+(mrLoc()==='on'?'Ontario':mrLoc()==='ca'?'Other province':'US')+')');var b=encodeURIComponent('Please send me the free sample checklist and letter. My email is '+email+'. Location: '+(mrLoc()==='on'?'Ontario':mrLoc()==='ca'?'Other province':'US')+'.');document.getElementById('email-done').style.display='block';window.location.href='mailto:support@adhdkidspack.com?subject='+s+'&body='+b;return false;}
 function mrCheckout(){mrEvent('checkout_started',{value:29,currency:'USD'});gtag('event','begin_checkout',{currency:'USD',value:29,items:[{item_id:'adhd-kids-pack',item_name:'ADHD Kids Pack',price:29,quantity:1}]});return true;}
 function mrCopy(id){var t=document.getElementById(id);t.select();document.execCommand('copy');mrEvent('sample_downloaded',{method:'copy'});alert('Copied. Paste it into your email or document and edit before sending.');}
 </script>
-</head>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Product","name":"ADHD Kids Pack","description":"School meeting and assessment prep pack for parents. Letters, log, checklist, agenda, tracker.","image":"https://adhdkidspack.com/og.svg","offers":{"@type":"Offer","price":"29","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://adhdkidspack.com/#buy"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a diagnosis first?","acceptedAnswer":{"@type":"Answer","text":"No. You can ask the school in writing for help and evaluation before any diagnosis."}},{"@type":"Question","name":"Do you store my child's information?","acceptedAnswer":{"@type":"Answer","text":"No. Free tools run in your browser only and store nothing."}},{"@type":"Question","name":"Is this legal or medical advice?","acceptedAnswer":{"@type":"Answer","text":"No. Educational information and templates you edit."}}]}]}</script></head>
 <body><div class="wrap">
 <header class="top"><div class="logo">ADHD Kids <span>Pack</span></div><div class="loc-switch" role="group" aria-label="Choose your location"><button data-locbtn="us" onclick="setLoc('us')">🇺🇸 United States</button><button data-locbtn="on" onclick="setLoc('on')">🇨🇦 Ontario</button><button data-locbtn="ca" onclick="setLoc('ca')">Other province</button></div></header>
 <script>initLoc();mrEvent('pack_viewed',{page_type:'landing'});</script>
@@ -169,12 +174,17 @@ function mrCopy(id){var t=document.getElementById(id);t.select();document.execCo
 <details><summary>Do you store my child's information?</summary><p>No. Free tools generate text in your browser only. The pack is printable templates. We never ask for your child's name, school, or records.</p></details>
 <details><summary>Why do I only see US or Ontario?</summary><p>Because the school systems are different. Pick your location at the top and you get only the letters and steps that apply to you. Switch any time.</p></details>
 <details><summary>Is this legal or medical advice?</summary><p>No. Educational information and templates you edit. For a dispute, talk to a local advocate or lawyer.</p></details>
-<details><summary>How do I get the pack after paying?</summary><p>By email to your PayPal email within 24 hours. Not arrived? Email uglyschmucks@gmail.com with your receipt.</p></details>
+<details><summary>How do I get the pack after paying?</summary><p>By email to your PayPal email within 24 hours. Not arrived? Email support@adhdkidspack.com with your receipt.</p></details>
 <details><summary>What if it does not help?</summary><p>14-day money-back guarantee. Email us, we refund, no questions.</p></details>
 
+<div class="card noprint"><h3>Share this with a parent who needs it</h3><p>
+<a class="cta alt" target="_blank" rel="noopener" onclick="mrEvent('share',{method:'pinterest'})" href="https://pinterest.com/pin/create/button/?url=https://adhdkidspack.com/%3Futm_source%3Dpinterest%26utm_medium%3Dsocial%26utm_campaign%3Dshare&media=https://adhdkidspack.com/og.svg&description=The%20school%20meeting%20is%20coming.%20Free%20letter%20and%20checklist%20in%202%20minutes,%20no%20diagnosis%20needed%20to%20ask%20in%20writing.%20US%20or%20Ontario%20path.%20$29%20pack,%20no%20account,%20stores%20no%20child%20data.">Pin it</a>
+<a class="cta alt" target="_blank" rel="noopener" onclick="mrEvent('share',{method:'facebook'})" href="https://www.facebook.com/sharer/sharer.php?u=https://adhdkidspack.com/%3Futm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dshare">Facebook</a>
+<a class="cta alt" target="_blank" rel="noopener" onclick="mrEvent('share',{method:'x'})" href="https://twitter.com/intent/tweet?text=ADHD%20Kids%20Pack:%20Walk%20Into%20the%20School%20Meeting%20Prepared&url=https://adhdkidspack.com/%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dshare">X</a>
+<button class="cta alt" onclick="navigator.clipboard&&navigator.clipboard.writeText('https://adhdkidspack.com/?utm_source=copy&utm_medium=social&utm_campaign=share');mrEvent('share',{method:'copy'});alert('Link copied')">Copy link</button></p></div>
 <footer><p><strong>ADHD Kids Pack</strong> is educational information and fill-in templates. Not medical advice, not legal advice, not a diagnosis or treatment. Processes vary by state, province, district, and board.</p>
 <nav class="pages"><a href="./">The pack</a><span data-loc="us"><a href="iep-request-letter-adhd/">IEP letter</a><a href="504-accommodations-adhd/">504 checklist</a></span><span data-loc="on"><a href="iprc-request-letter-ontario/">IPRC letter</a></span></nav>
-<p>Questions or refunds: uglyschmucks@gmail.com</p></footer>
+<p>Questions or refunds: support@adhdkidspack.com</p></footer>
 </div>
 <div class="sticky"><b>Free sample, then $29 pack</b><a class="cta" href="#buy">Get prepared</a></div>
 </body></html>

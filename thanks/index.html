@@ -1,14 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thank You | ADHD Kids Pack</title>
-<meta name="description" content="Your ADHD Kids Pack is on its way by email.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Thank You | ADHD Kids Pack</title><meta name="description" content="Your ADHD Kids Pack is on its way by email within 24 hours.">
 <link rel="canonical" href="https://adhdkidspack.com/thanks/">
-<meta property="og:title" content="Thank You | ADHD Kids Pack">
-<meta property="og:description" content="Your ADHD Kids Pack is on its way by email.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://adhdkidspack.com/thanks/">
-<meta name="twitter:card" content="summary">
+<meta property="og:title" content="Thank You | ADHD Kids Pack"><meta property="og:description" content="Your ADHD Kids Pack is on its way by email within 24 hours."><meta property="og:type" content="website"><meta property="og:url" content="https://adhdkidspack.com/thanks/"><meta property="og:image" content="https://adhdkidspack.com/og.svg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="ADHD Kids Pack">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Thank You | ADHD Kids Pack"><meta name="twitter:description" content="Your ADHD Kids Pack is on its way by email within 24 hours."><meta name="twitter:image" content="https://adhdkidspack.com/og.svg">
+<meta name="pinterest-rich-pin" content="true"><meta property="article:author" content="ADHD Kids Pack">
+<meta name="robots" content="noindex">
+
+
+
+
+
+
+
+
 <style>
 :root{--navy:#1B2A4A;--amber:#F2A93B;--cream:#FFF8EC;--ink:#1B2A4A;--mut:#5A6577}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
@@ -58,7 +63,7 @@ function mrLoc(){return localStorage.getItem('akp_loc')||''}
 function mrEvent(name,extra){var d={product:'adhd_kids_pack',page:location.pathname,location:mrLoc()};['utm_source','utm_medium','utm_campaign'].forEach(function(k){var v=sessionStorage.getItem('mr_'+k);if(v)d[k]=v;});if(extra)for(var k in extra)d[k]=extra[k];gtag('event',name,d);}
 function setLoc(loc,src){localStorage.setItem('akp_loc',loc);document.body.className='loc-'+loc;document.querySelectorAll('.loc-switch button').forEach(function(b){b.classList.toggle('on',b.dataset.locbtn===loc)});mrEvent('location_selected',{location:loc,source:src||'switcher'});}
 function initLoc(force){
- var saved=mrLoc(), tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||''), langs=(navigator.languages||[navigator.language||'']).join(',').toLowerCase();
+ var saved=mrLoc(), tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').toLowerCase(), langs=(navigator.languages||[navigator.language||'']).join(',').toLowerCase();
  var guess='us';
  if(/toronto/.test(tz)) guess='on';
  else if(/vancouver|edmonton|winnipeg|halifax|st_johns|regina|whitehorse|yellowknife|iqaluit|moncton|blanc-sablon|creston|dawson|inuvik|rankin|resolute|swift_current|fort_nelson/.test(tz)) guess='ca';
@@ -80,7 +85,7 @@ function initLoc(force){
   }).catch(function(){});
  }
 }
-function mrEmail(form){var email=form.email.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){alert('Please enter a valid email address.');return false;}mrEvent('email_signup',{method:'mailto'});var s=encodeURIComponent('ADHD Kids Pack free sample ('+(mrLoc()==='on'?'Ontario':mrLoc()==='ca'?'Other province':'US')+')');var b=encodeURIComponent('Please send me the free sample checklist and letter. My email is '+email+'. Location: '+(mrLoc()==='on'?'Ontario':mrLoc()==='ca'?'Other province':'US')+'.');document.getElementById('email-done').style.display='block';window.location.href='mailto:uglyschmucks@gmail.com?subject='+s+'&body='+b;return false;}
+function mrEmail(form){var email=form.email.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){alert('Please enter a valid email address.');return false;}mrEvent('email_signup',{method:'mailto'});var s=encodeURIComponent('ADHD Kids Pack free sample ('+(mrLoc()==='on'?'Ontario':mrLoc()==='ca'?'Other province':'US')+')');var b=encodeURIComponent('Please send me the free sample checklist and letter. My email is '+email+'. Location: '+(mrLoc()==='on'?'Ontario':mrLoc()==='ca'?'Other province':'US')+'.');document.getElementById('email-done').style.display='block';window.location.href='mailto:support@adhdkidspack.com?subject='+s+'&body='+b;return false;}
 function mrCheckout(){mrEvent('checkout_started',{value:29,currency:'USD'});gtag('event','begin_checkout',{currency:'USD',value:29,items:[{item_id:'adhd-kids-pack',item_name:'ADHD Kids Pack',price:29,quantity:1}]});return true;}
 function mrCopy(id){var t=document.getElementById(id);t.select();document.execCommand('copy');mrEvent('sample_downloaded',{method:'copy'});alert('Copied. Paste it into your email or document and edit before sending.');}
 </script>
@@ -99,17 +104,22 @@ if(!sessionStorage.getItem('mr_purchase_fired')){
 <h1>Thank you. Your pack is on its way.</h1>
 <p class="lede">We email the ADHD Kids Pack to your PayPal email address within 24 hours, usually the same day.</p>
 <div class="card">
-<p><strong>Not arrived after 24 hours?</strong> Check spam, then email uglyschmucks@gmail.com with your PayPal receipt and we will resend it.</p>
+<p><strong>Not arrived after 24 hours?</strong> Check spam, then email support@adhdkidspack.com with your PayPal receipt and we will resend it.</p>
 <p><strong>Changed your mind?</strong> 14-day money-back guarantee. Email us and we refund you.</p>
 <p>While you wait, start with the free tools:</p>
 <nav class="pages"><a href="../">The pack</a><span data-loc="us"><a href="../iep-request-letter-adhd/">IEP letter</a><a href="../504-accommodations-adhd/">504 checklist</a></span><span data-loc="on"><a href="../iprc-request-letter-ontario/">IPRC letter</a></span></nav>
 </div>
 
 
+<div class="card noprint"><h3>Share this with a parent who needs it</h3><p>
+<a class="cta alt" target="_blank" rel="noopener" onclick="mrEvent('share',{method:'pinterest'})" href="https://pinterest.com/pin/create/button/?url=https://adhdkidspack.com/thanks/%3Futm_source%3Dpinterest%26utm_medium%3Dsocial%26utm_campaign%3Dshare&media=https://adhdkidspack.com/og.svg&description=Your%20ADHD%20Kids%20Pack%20is%20on%20its%20way%20by%20email%20within%2024%20hours.">Pin it</a>
+<a class="cta alt" target="_blank" rel="noopener" onclick="mrEvent('share',{method:'facebook'})" href="https://www.facebook.com/sharer/sharer.php?u=https://adhdkidspack.com/thanks/%3Futm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dshare">Facebook</a>
+<a class="cta alt" target="_blank" rel="noopener" onclick="mrEvent('share',{method:'x'})" href="https://twitter.com/intent/tweet?text=Thank%20You%20|%20ADHD%20Kids%20Pack&url=https://adhdkidspack.com/thanks/%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dshare">X</a>
+<button class="cta alt" onclick="navigator.clipboard&&navigator.clipboard.writeText('https://adhdkidspack.com/thanks/?utm_source=copy&utm_medium=social&utm_campaign=share');mrEvent('share',{method:'copy'});alert('Link copied')">Copy link</button></p></div>
 <footer>
 <p><strong>ADHD Kids Pack</strong> is educational information and fill-in templates for parents. It is not medical advice, not legal advice, and not a diagnosis or treatment. School processes vary by state, province, district, and board. For disputes or complex cases, consider a local advocate or lawyer.</p>
 <nav class="pages"><a href="../">The pack</a><span data-loc="us"><a href="../iep-request-letter-adhd/">IEP letter</a><a href="../504-accommodations-adhd/">504 checklist</a></span><span data-loc="on"><a href="../iprc-request-letter-ontario/">IPRC letter</a></span></nav>
-<p>Questions or refunds: uglyschmucks@gmail.com</p>
+<p>Questions or refunds: support@adhdkidspack.com</p>
 </footer>
 
 </div><div class="sticky"><b>Free sample, then $29 pack</b><a class="cta" href="../#buy">Get prepared</a></div></body></html>
