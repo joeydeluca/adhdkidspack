@@ -10,52 +10,69 @@
 <meta property="og:url" content="https://adhdkidspack.com/504-accommodations-adhd/">
 <meta name="twitter:card" content="summary">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1c2430;background:#f7f5f0;line-height:1.55}
-.wrap{max-width:760px;margin:0 auto;padding:20px 18px 60px}
-header.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
-.logo{font-weight:800;font-size:19px;color:#14532d}.logo span{color:#b45309}
-a{color:#14532d}h1{font-size:32px;line-height:1.15;margin:14px 0 10px}h2{font-size:22px;margin:28px 0 8px}h3{font-size:17px;margin:18px 0 6px}
-.lede{font-size:18px;color:#3c4656}.card{background:#fff;border:1px solid #e3ded2;border-radius:14px;padding:20px;margin:16px 0}
-.cta{display:inline-block;background:#14532d;color:#fff!important;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:10px;font-size:17px;border:0;cursor:pointer}
-.cta.alt{background:#fff;color:#14532d!important;border:2px solid #14532d}
-.price{font-size:30px;font-weight:800}.small{font-size:13px;color:#5b6575}
-ul.check{list-style:none;padding:0}ul.check li{padding:6px 0 6px 28px;position:relative}
-ul.check li:before{content:"✓";position:absolute;left:2px;color:#14532d;font-weight:800}
-label{display:block;font-weight:600;margin:12px 0 4px}input[type=text],input[type=email],textarea,select{width:100%;padding:11px;border:1px solid #c9c2b2;border-radius:8px;font-size:16px;background:#fff}
-textarea.letter{min-height:340px;font-family:Georgia,serif;font-size:15px;white-space:pre-wrap}
-.note{background:#fff7e6;border:1px solid #ecd9a8;border-radius:10px;padding:14px 16px;margin:16px 0}
-footer{border-top:1px solid #e3ded2;margin-top:36px;padding-top:16px;font-size:13px;color:#5b6575}
-nav.pages a{display:inline-block;margin:4px 10px 4px 0;font-weight:600}
-.acc label{font-weight:400;display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #f0ebdd}
-.acc input{margin-top:4px;width:18px;height:18px;flex:none}
-@media print{header.top,.noprint,footer{display:none}body{background:#fff}.card{border:0}}
+:root{--navy:#1B2A4A;--amber:#F2A93B;--cream:#FFF8EC;--ink:#1B2A4A;--mut:#5A6577}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 90px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:12px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:21px;color:var(--navy)}.logo span{color:#D98A12}
+.loc-switch{display:flex;background:#fff;border:2px solid #E8DFC9;border-radius:999px;padding:3px}
+.loc-switch button{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer;color:var(--mut);font-size:14px}
+.loc-switch button.on{background:var(--navy);color:#fff}
+.hero{background:var(--navy);color:#fff;border-radius:24px;padding:36px 26px;margin:8px 0 22px;position:relative;overflow:hidden}
+.hero:after{content:"✓";position:absolute;right:18px;top:-28px;font-size:170px;color:rgba(242,169,59,.18);font-weight:900}
+.eyebrow{color:var(--amber);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+h1{font-size:40px;line-height:1.08;margin:10px 0}h2{font-size:27px;margin:34px 0 10px}h3{font-size:18px}
+.lede{font-size:19px;color:#E7ECF5;max-width:640px}
+.cta{display:inline-block;background:var(--amber);color:var(--navy)!important;text-decoration:none;font-weight:900;padding:16px 24px;border-radius:12px;font-size:17px;border:0;cursor:pointer}
+.cta.alt{background:#fff;color:var(--navy)!important;border:2px solid var(--navy)}
+.cta.ghost{background:transparent;color:#fff!important;border:2px solid #fff}
+.trust{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.trust span{background:#fff;border:1px solid #E8DFC9;border-radius:999px;padding:8px 13px;font-weight:700;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.grid{grid-template-columns:1fr}h1{font-size:33px}}
+.card{background:#fff;border:1px solid #E8DFC9;border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 6px 24px rgba(27,42,74,.06)}
+.preview{background:#fff;color:var(--ink);border-radius:16px;padding:20px;transform:rotate(-1deg);box-shadow:0 14px 34px rgba(0,0,0,.25)}
+.preview h4{margin:0 0 10px}.preview li{margin:7px 0}
+ul.check{list-style:none;padding:0}ul.check li{padding:7px 0 7px 30px;position:relative}ul.check li:before{content:"✓";position:absolute;left:2px;color:#D98A12;font-weight:900}
+.price{font-size:38px;font-weight:900}.small{font-size:13px;color:var(--mut)}
+label{display:block;font-weight:700;margin:12px 0 4px}input,textarea,select{width:100%;padding:12px;border:1px solid #C9C2B2;border-radius:9px;font-size:16px;background:#fff}
+textarea.letter{min-height:340px;font-family:Georgia,serif}
+.note{background:#FFF1D6;border:1px solid #F2D49B;border-radius:12px;padding:14px 16px}
+details{background:#fff;border:1px solid #E8DFC9;border-radius:14px;padding:16px 18px;margin:10px 0}summary{font-weight:800;cursor:pointer}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(27,42,74,.97);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:9}
+.sticky b{color:#fff}.sticky .cta{padding:12px 18px}
+footer{border-top:1px solid #E8DFC9;margin-top:36px;padding-top:16px;font-size:13px;color:var(--mut)}
+nav.pages a{margin-right:12px;font-weight:700;color:var(--navy)}
+.acc label{font-weight:400;display:flex;gap:10px}.acc input{width:18px;height:18px;flex:none}
+[data-loc]{display:none}body.loc-us [data-loc="us"],body.loc-on [data-loc="on"]{display:block}
+body.loc-us span[data-loc="us"],body.loc-on span[data-loc="on"]{display:inline}
+@media print{.sticky,header.top,footer,.noprint{display:none}body{background:#fff}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"504 Accommodations List for ADHD (Printable Checklist)","description":"Plain-English 504 accommodations checklist for ADHD. Tick, print, and bring to the school meeting.","url":"https://adhdkidspack.com/504-accommodations-adhd/"}</script>
+
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J7N62H3L1K"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());gtag('config','G-J7N62H3L1K');
 (function(){var p=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign'].forEach(function(k){if(p.get(k))sessionStorage.setItem('mr_'+k,p.get(k));});})();
-function mrEvent(name,extra){var d={product:'adhd_kids_pack',page:location.pathname};['utm_source','utm_medium','utm_campaign'].forEach(function(k){var v=sessionStorage.getItem('mr_'+k);if(v)d[k]=v;});if(extra)for(var k in extra)d[k]=extra[k];gtag('event',name,d);}
-function mrEmail(form){
-  var email=form.email.value.trim();
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){alert('Please enter a valid email address.');return false;}
-  mrEvent('email_signup',{method:'mailto'});
-  var subject=encodeURIComponent('ADHD Kids Pack free sample');
-  var body=encodeURIComponent('Please send me the free sample checklist and letter. My email is '+email+'.');
-  document.getElementById('email-done').style.display='block';
-  window.location.href='mailto:uglyschmucks@gmail.com?subject='+subject+'&body='+body;
-  return false;
+function mrLoc(){return localStorage.getItem('akp_loc')||''}
+function mrEvent(name,extra){var d={product:'adhd_kids_pack',page:location.pathname,location:mrLoc()};['utm_source','utm_medium','utm_campaign'].forEach(function(k){var v=sessionStorage.getItem('mr_'+k);if(v)d[k]=v;});if(extra)for(var k in extra)d[k]=extra[k];gtag('event',name,d);}
+function setLoc(loc,src){localStorage.setItem('akp_loc',loc);document.body.className='loc-'+loc;document.querySelectorAll('.loc-switch button').forEach(function(b){b.classList.toggle('on',b.dataset.locbtn===loc)});mrEvent('location_selected',{location:loc,source:src||'switcher'});}
+function initLoc(force){
+ var saved=mrLoc(), tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||''), lang=(navigator.language||'').toLowerCase();
+ var guess=force||saved||((tz.indexOf('Toronto')>-1||lang==='en-ca')?'on':'us');
+ document.body.className='loc-'+guess;
+ document.querySelectorAll('.loc-switch button').forEach(function(b){b.classList.toggle('on',b.dataset.locbtn===guess)});
+ if(!saved&&!force)mrEvent('location_selected',{location:guess,source:'auto_detect'});
+ if(force&&force!==saved)setLoc(force,'page');
 }
+function mrEmail(form){var email=form.email.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){alert('Please enter a valid email address.');return false;}mrEvent('email_signup',{method:'mailto'});var s=encodeURIComponent('ADHD Kids Pack free sample ('+(mrLoc()==='on'?'Ontario':'US')+')');var b=encodeURIComponent('Please send me the free sample checklist and letter. My email is '+email+'. Location: '+(mrLoc()==='on'?'Ontario':'US')+'.');document.getElementById('email-done').style.display='block';window.location.href='mailto:uglyschmucks@gmail.com?subject='+s+'&body='+b;return false;}
 function mrCheckout(){mrEvent('checkout_started',{value:29,currency:'USD'});gtag('event','begin_checkout',{currency:'USD',value:29,items:[{item_id:'adhd-kids-pack',item_name:'ADHD Kids Pack',price:29,quantity:1}]});return true;}
 function mrCopy(id){var t=document.getElementById(id);t.select();document.execCommand('copy');mrEvent('sample_downloaded',{method:'copy'});alert('Copied. Paste it into your email or document and edit before sending.');}
 </script>
-
 </head><body><div class="wrap">
-<header class="top"><div class="logo">Meeting <span>Ready</span> Pack</div><a href="../#buy" class="noprint">Get the pack</a></header>
+<header class="top"><div class="logo">ADHD Kids <span>Pack</span></div><div class="loc-switch" role="group" aria-label="Choose your location"><button data-locbtn="us" onclick="setLoc('us')">🇺🇸 United States</button><button data-locbtn="on" onclick="setLoc('on')">🇨🇦 Ontario</button></div><a href="../#buy" class="noprint"><b>Get the $29 pack</b></a></header>
 
-<script>mrEvent('pack_viewed',{page_type:'504_list'});</script>
+<script>initLoc('us');mrEvent('pack_viewed',{page_type:'504_list'});</script>
 <h1>504 accommodations list for ADHD</h1>
 <p class="lede">A 504 plan gives a US student with a disability accommodations in general education. Tick the ones that fit your child, print the list, and bring it to the meeting. Ask for specific accommodations, not general "support."</p>
 <div class="note">Educational information only, not legal advice. The school team decides what goes in the plan. Bring examples of why each item helps your child.</div>
@@ -102,13 +119,8 @@ function mrCopy(id){var t=document.getElementById(id);t.select();document.execCo
 
 <footer>
 <p><strong>ADHD Kids Pack</strong> is educational information and fill-in templates for parents. It is not medical advice, not legal advice, and not a diagnosis or treatment. School processes vary by state, province, district, and board. For disputes or complex cases, consider a local advocate or lawyer.</p>
-<nav class="pages">
-<a href="../">The pack</a>
-<a href="../iep-request-letter-adhd/">IEP request letter (US)</a>
-<a href="../504-accommodations-adhd/">504 accommodations list</a>
-<a href="../iprc-request-letter-ontario/">IPRC request letter (Ontario)</a>
-</nav>
+<nav class="pages"><a href="../">The pack</a><span data-loc="us"><a href="../iep-request-letter-adhd/">IEP letter</a><a href="../504-accommodations-adhd/">504 checklist</a></span><span data-loc="on"><a href="../iprc-request-letter-ontario/">IPRC letter</a></span></nav>
 <p>Questions or refunds: uglyschmucks@gmail.com</p>
 </footer>
 
-</div></body></html>
+</div><div class="sticky"><b>Free sample, then $29 pack</b><a class="cta" href="../#buy">Get prepared</a></div></body></html>
