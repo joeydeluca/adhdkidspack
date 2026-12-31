@@ -317,11 +317,12 @@ document.getElementById('impact').innerHTML=IMPACT.map(function(x){
  ["Not at all","A little","Quite a bit","A lot"].map(function(f,v){return '<label><input type="radio" name="imp_'+x[0]+'" value="'+v+'" required onchange="progress()">'+f+'</label>'}).join('')+'</div></div>'}).join('');
 var started=false;
 function startTest(){if(!started){started=true;mrEvent('screener_started',{});}}
-document.getElementById('test').addEventListener('change',startTest);
+document.getElementById('test').addEventListener('change',function(){startTest();progress();});
 function progress(){
- var total=18+3, done=0;
+ var total=18+3+3, done=0;
  for(var i=0;i<9;i++){if(document.querySelector('input[name=a'+i+']:checked'))done++;if(document.querySelector('input[name=b'+i+']:checked'))done++;}
  IMPACT.forEach(function(x){if(document.querySelector('input[name=imp_'+x[0]+']:checked'))done++});
+ ['age','duration','onset'].forEach(function(n){if(document.querySelector('input[name='+n+']:checked'))done++});
  document.getElementById('progbar').style.width=Math.round(done/total*100)+'%';
  document.getElementById('progtext').textContent=done+' of '+total+' answered';
 }
