@@ -43,7 +43,7 @@ nav.pages a{margin-right:12px;font-weight:700;color:var(--navy)}
 [data-loc]{display:none}body.loc-us [data-loc="us"],body.loc-on [data-loc="on"],body.loc-ca [data-loc="ca"],body.loc-any [data-loc="any"],[data-loc="any"]{display:block}
 body.loc-us span[data-loc="us"],body.loc-on span[data-loc="on"],body.loc-ca span[data-loc="ca"],span[data-loc="any"]{display:inline}
 .loc-suggest{background:#fff;border:1px solid #E8DFC9;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:14px}.loc-suggest button{margin-left:8px;padding:6px 12px;border-radius:999px;border:2px solid var(--navy);background:#fff;font-weight:800;cursor:pointer;color:var(--navy)}
-@media print{.sticky,header.top,footer,.noprint{display:none}body{background:#fff}}
+#letter-print{display:none}@media print{.sticky,header.top,footer,.noprint,#loc-suggest{display:none!important}body{background:#fff}.wrap>*{display:none!important}.wrap>#letter-print{display:block!important;white-space:pre-wrap;font-family:Georgia,serif;font-size:12pt;line-height:1.55;color:#000}}
 /*contrast-fix*/body,p,li,h1,h2,h3,h4,label,summary,details,.card,.note,.q,.trust span{color:var(--ink)}.hero,.hero p,.hero h1,.hero li{color:#fff}.hero .lede{color:#E7ECF5}.small,footer{color:#3F4C63}input,textarea,select{color:#1B2A4A;background:#fff}a{color:#8A5200}.hero a.cta{color:var(--navy)!important}.sticky b{color:#fff}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J7N62H3L1K"></script>
@@ -165,6 +165,7 @@ function akpMismatch(){
  var h=document.querySelector('header.top');if(h&&h.parentNode)h.parentNode.insertBefore(el,h.nextSibling);
 }
 function mrCopy(id){var t=document.getElementById(id);t.select();document.execCommand('copy');mrEvent('sample_downloaded',{method:'copy'});alert('Copied. Paste it into your email or document and edit before sending.');}
+function akpFitLetter(){var t=document.getElementById('letter');if(!t)return;t.style.height='auto';t.style.height=Math.max(t.scrollHeight,340)+'px';var d=document.getElementById('letter-print');if(!d){d=document.createElement('div');d.id='letter-print';d.setAttribute('aria-hidden','true');document.querySelector('.wrap').appendChild(d);}d.textContent=t.value;}function mrPrintLetter(){var t=document.getElementById('letter');if(!t||!t.value.trim()){alert('Generate your letter first, then print.');return;}akpFitLetter();mrEvent('sample_downloaded',{method:'print'});window.print();}window.addEventListener('beforeprint',akpFitLetter);document.addEventListener('DOMContentLoaded',function(){var t=document.getElementById('letter');if(t)t.addEventListener('input',akpFitLetter);});
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Free School Help Letter for ADHD Parents, Anywhere","description":"Fill in, copy, send. Ask any school in writing for evaluation and support, with blanks for local terms. No diagnosis needed. Stores nothing.","url":"https://adhdkidspack.com/school-help-letter/"}</script></head><body><div class="wrap">
 <header class="top"><div class="logo">ADHD Kids <span>Pack</span></div><div class="loc-switch" role="group" aria-label="Choose your location"><button data-locbtn="any" onclick="setLoc('any')">🌍 Everywhere</button><button data-locbtn="us" onclick="setLoc('us')">🇺🇸 US</button><button data-locbtn="on" onclick="setLoc('on')">🇨🇦 Ontario</button><button data-locbtn="ca" onclick="setLoc('ca')">Elsewhere</button></div><a href="../#buy" class="noprint"><b>Get the $29 pack</b></a></header>
@@ -184,7 +185,7 @@ function mrCopy(id){var t=document.getElementById(id);t.select();document.execCo
 <p><button class="cta" onclick="genLetter()">Generate my letter</button></p>
 <label for="letter">Your letter (edit before sending)</label><textarea class="letter" id="letter" aria-label="Your letter, edit before sending"></textarea>
 <p class="noprint"><button class="cta alt" onclick="mrCopy('letter')">Copy letter</button>
-<button class="cta alt" onclick="mrEvent('sample_downloaded',{method:'print'});window.print()">Print</button></p>
+<button class="cta alt" onclick="mrPrintLetter()">Print</button></p>
 </div>
 <script>
 function genLetter(){
@@ -193,7 +194,7 @@ function genLetter(){
  var parent=v('parent','[Your name]'),child=v('child','[Child first name]'),grade=v('grade','[grade]'),school=v('school','[school name]'),place=v('place',''),proc=v('process',''),ex=v('examples','[Brief examples of what you are seeing at home and hearing from school.]');
  var procLine=proc?(' I understand the local process may be called '+proc+'. Please confirm the correct name, steps, and timeline in writing.'):(' Please tell me in writing what the local evaluation and support process is called, the steps, and the timeline.');
  document.getElementById('letter').value=d+"\n\nDear Principal and Support Team at "+school+",\n\nI am writing to request an evaluation and a meeting about support for my child, "+child+", who is in "+grade+(place?(' ('+place+')'):'')+". I am concerned that attention and executive-function difficulties, consistent with ADHD, are affecting "+child+"'s learning.\n\nExamples: "+ex+"\n\nPlease evaluate in all areas of concern, including attention, executive function, learning, and social-emotional functioning, and let me know what classroom supports can start now while we wait."+procLine+"\n\nPlease reply in writing so we both have a clear record. Thank you for your help.\n\nSincerely,\n"+parent;
- mrEvent('sample_downloaded',{method:'generate_generic_letter'});
+ akpFitLetter();mrEvent('sample_downloaded',{method:'generate_generic_letter'});
 }
 </script>
 <h2>After you send it</h2>
