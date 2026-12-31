@@ -61,9 +61,10 @@ body.loc-us span[data-loc="us"],body.loc-on span[data-loc="on"],body.loc-ca span
 .sig{font-size:30px;font-weight:900}.prog{height:10px;background:#EFE7D3;border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--navy);width:0}
 @media(max-width:700px){.opts{grid-template-columns:1fr 1fr}.checks{grid-template-columns:1fr}}
 #summary-print{display:none}
+body.has-result .sticky{display:none!important}
 @media print{
  body.has-result .wrap>*:not(#result){display:none!important}
- body.has-result #loc-suggest{display:none!important}
+ body.has-result #loc-suggest,body.has-result .sticky{display:none!important}
  #result .noprint{display:none!important}
  #summary-print{display:block;white-space:pre-wrap;border:1px solid #D8CFB8;border-radius:12px;padding:14px 16px;margin:12px 0;font-size:15px}
  #result .card{box-shadow:none;border:none;padding:0}
@@ -369,7 +370,7 @@ function scoreTest(e){
  mrEvent('screener_result_level',{result_level:level});
  var summary='ADHD Kids Pack preliminary signal check (not a diagnosis)\nAge band: '+age+'\nFocus: '+A.often+'/9 often or very often\nEnergy/impulse: '+B.often+'/9 often or very often\nWhere seen: '+(settingList.length?settingList.join(', '):'none ticked')+'\nImpact: '+impText+'\nHow long: '+durText+'\nFirst noticed before age 12? '+onsetText+'\nOther possible factors ticked: '+(other.length?other.join('; '):'none')+'\nSignal: '+label+'\nNote: preliminary signal only. Discuss with doctor and school.';
  var el=document.getElementById('result');
- el.innerHTML='<div class="card"><div class="eyebrow" style="color:#D98A12">Your preliminary signal</div>'+
+ el.innerHTML='<div class="card"><div class="eyebrow" style="color:#9A5B00">Your preliminary signal</div>'+
  '<p class="sig">'+label+'</p><p>'+pattern+'</p>'+
  '<p><strong>Focus:</strong> '+A.often+' of 9 often or very often</p><div class="bar"><i style="width:'+(A.often/9*100)+'%"></i></div>'+
  '<p><strong>Energy and impulse:</strong> '+B.often+' of 9 often or very often</p><div class="bar"><i style="width:'+(B.often/9*100)+'%"></i></div>'+
