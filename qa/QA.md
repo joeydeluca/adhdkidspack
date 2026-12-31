@@ -50,3 +50,5 @@ contrast/empty/overflow, your eyes catch ugly.
 - A new page gets added to PAGES in visual-qa.mjs in the same change.
 - Never fix contrast by adding a broad `!important` color rule for a whole
   section — that is exactly what broke the ghost button. Scope it.
+
+Note: in the Muse sandbox the egress proxy MITMs TLS, so live visual runs ignore cert errors there; verify the cert separately with curl/openssl (system CA) when reporting live.

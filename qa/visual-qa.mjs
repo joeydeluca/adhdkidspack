@@ -12,6 +12,7 @@
 //   - location paths show only their own insert cards
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
+import net from 'node:net';
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, dirname, extname } from 'node:path';
@@ -50,6 +51,10 @@ async function serveLocal() {
 // In-page audit. Returns list of failure strings.
 const AUDIT = `(() => {
   const fails = [];
+  // 0. Page identity: an error page must never pass as a clean page.
+  if (!/ADHD|IPRC/.test(document.title) || !/ADHD Kids\\s+Pack/.test(document.body.innerText || '')) fails.push('WRONG PAGE title="' + document.title + '" url=' + location.href);
+  if ((document.body.innerText || '').length < 200) fails.push('WRONG PAGE body too short (' + (document.body.innerText || '').length + ' chars): ' + (document.body.innerText || '').slice(0, 120));
+  if (/ERR_[A-Z_]+|This site can.t be reached/.test(document.body.innerText || '')) fails.push('LOAD ERROR page: ' + (document.body.innerText || '').slice(0, 160));
   const parse = s => { const m = s.match(/rgba?\\(([^)]+)\\)/); if (!m) return null;
     const p = m[1].split(',').map(Number); return { r: p[0], g: p[1], b: p[2], a: p[3] === undefined ? 1 : p[3] }; };
   const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
@@ -114,7 +119,47 @@ async function main() {
   const base = (argBase || local.base).replace(/\/$/, '');
   await mkdir(OUT, { recursive: true });
 
+  let proxyUrl = null, authProxy = null;
+  try { proxyUrl = new URL(process.env.https_proxy || process.env.HTTPS_PROXY || ''); } catch {}
+  if (argBase && proxyUrl?.username) {
+    // Chrome cannot take proxy credentials in --proxy-server. Relay CONNECT
+    // through a local proxy that adds auth to the upstream. Never logged.
+    const auth = Buffer.from(decodeURIComponent(proxyUrl.username) + ':' +
+      decodeURIComponent(proxyUrl.password)).toString('base64');
+    authProxy = net.createServer(client => {
+      client.once('data', first => {
+        const head = first.toString('latin1');
+        const m = head.match(/^CONNECT ([^\s]+) HTTP/);
+        const upstream = net.connect(Number(proxyUrl.port), proxyUrl.hostname, () => {
+          if (m) upstream.write(`CONNECT ${m[1]} HTTP/1.1\r\nHost: ${m[1]}\r\nProxy-Authorization: Basic ${auth}\r\n\r\n`);
+          else upstream.write(head.replace(/\r\n\r\n/, `\r\nProxy-Authorization: Basic ${auth}\r\n\r\n`));
+        });
+        let buf = Buffer.alloc(0), established = !m;
+        upstream.on('data', d => {
+          if (established) return; // pipe below forwards from here
+          buf = Buffer.concat([buf, d]);
+          const end = buf.indexOf('\r\n\r\n');
+          if (end === -1) return;
+          if (!/^HTTP\/1\.[01] 200/.test(buf.toString('latin1'))) { client.end(); upstream.end(); return; }
+          established = true;
+          client.write('HTTP/1.1 200 Connection Established\r\n\r\n');
+          const rest = buf.subarray(end + 4);
+          if (rest.length) client.write(rest);
+          client.pipe(upstream); upstream.pipe(client);
+        });
+        upstream.on('error', () => client.end());
+        client.on('error', () => upstream.end());
+      });
+    });
+    await new Promise(r => authProxy.listen(0, '127.0.0.1', r));
+  }
+  const proxyArg = authProxy ? 'http://127.0.0.1:' + authProxy.address().port
+    : (argBase && proxyUrl?.hostname ? proxyUrl.protocol + '//' + proxyUrl.hostname + ':' + proxyUrl.port : null);
   const chrome = spawn(findChrome(), ['--headless=new', '--disable-gpu', '--no-sandbox',
+    // Sandbox egress proxy MITMs TLS with a CA Chrome does not trust. Visual
+    // QA only; cert validity is verified separately with curl/system CA.
+    ...(authProxy ? ['--ignore-certificate-errors'] : []),
+    ...(proxyArg ? ['--proxy-server=' + proxyArg] : []),
     '--remote-debugging-port=0', '--user-data-dir=/tmp/akp-qa-chrome', 'about:blank'],
     { stdio: ['ignore', 'pipe', 'pipe'] });
   const wsUrl = await new Promise((resolve, reject) => {
@@ -150,7 +195,6 @@ async function main() {
   const { result: { sessionId } } = await send('Target.attachToTarget', { targetId, flatten: true });
   await send('Page.enable', {}, sessionId);
   await send('Runtime.enable', {}, sessionId);
-
   const runs = [];
   const jobs = [];
   for (const vp of VIEWPORTS) for (const page of PAGES) jobs.push({ vp, page, loc: null });
@@ -189,7 +233,7 @@ async function main() {
   await writeFile(join(ROOT, 'qa', 'report.json'),
     JSON.stringify({ base, at: new Date().toISOString(), totalFails, runs }, null, 2));
   console.log(`\n${runs.length} runs, ${totalFails} failures. Screenshots in qa/screenshots/, report qa/report.json`);
-  ws.close(); chrome.kill(); local?.srv.close();
+  ws.close(); chrome.kill(); local?.srv.close(); authProxy?.close();
   process.exit(totalFails ? 1 : 0);
 }
 main().catch(e => { console.error(e); process.exit(2); });
