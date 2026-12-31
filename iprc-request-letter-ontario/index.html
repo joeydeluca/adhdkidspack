@@ -156,7 +156,15 @@ function mrEmail(form,type){
   s=encodeURIComponent('ADHD Kids Pack free sample ('+label+')');
   b=encodeURIComponent('Please send me the free sample: meeting checklist plus the right letter for my place ('+label+'). My email is '+email+'. Place: '+label+'.');
  }
- if(done)done.style.display='block';
+ if(done){done.style.display='block';done.textContent='';
+  var strong=document.createElement('strong');strong.textContent='Almost done: ';done.appendChild(strong);
+  done.appendChild(document.createTextNode('press send in your email app and we will reply. No email app opened? Copy the message and send it yourself to support@adhdkidspack.com from any email. '));
+  var copyText='To: support@adhdkidspack.com\nSubject: '+decodeURIComponent(s)+'\n\n'+decodeURIComponent(b);
+  var btn=document.createElement('button');btn.type='button';btn.className='cta alt';btn.textContent='Copy the email to send yourself';
+  btn.onclick=function(){var ok=function(){btn.textContent='Copied. Paste it into any email and send.';mrEvent('email_fallback_copy',{form_type:type});};
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(copyText).then(ok,function(){btn.textContent='Copy failed. Email support@adhdkidspack.com and ask for the free sample.';});}
+   else{var ta=document.createElement('textarea');ta.value=copyText;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){btn.textContent='Copy failed. Email support@adhdkidspack.com and ask for the free sample.';}ta.remove();}};
+  done.appendChild(btn);}
  window.location.href='mailto:support@adhdkidspack.com?subject='+s+'&body='+b;
  return false;
 }
