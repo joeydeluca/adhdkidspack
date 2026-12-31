@@ -158,6 +158,7 @@ function mrCheckout(form){
  if(loc==='ca'&&!place){alert('Please tell us your province, state, or country so we send the right letter.');if(form.place)form.place.focus();return false;}
  try{if(form&&form.custom)form.custom.value='adhd_kids_pack_'+loc+(place?'_'+place.toLowerCase().replace(/[^a-z0-9]+/g,'-'):'');}catch(e){}
  mrEvent('checkout_started',{location:loc,value:29,currency:'USD'});
+ try{localStorage.setItem('akp_checkout_started',String(Date.now()));}catch(e){}
  gtag('event','begin_checkout',{currency:'USD',value:29,items:[{item_id:'adhd-kids-pack',item_name:'ADHD Kids Pack',price:29,quantity:1}]});
  return true;
 }

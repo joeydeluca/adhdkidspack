@@ -186,12 +186,20 @@ function mrCopy(id){var t=document.getElementById(id);t.select();document.execCo
 
 <script>
 mrEvent('pack_viewed',{page_type:'thanks'});
-if(!sessionStorage.getItem('mr_purchase_fired')){
-  sessionStorage.setItem('mr_purchase_fired','1');
-  var txn=new URLSearchParams(location.search).get('tx')||('mr-'+Date.now());
+// Only count a purchase after a real checkout: PayPal tx param, or this
+// browser started checkout in the last 2 hours. Direct/shared visits to
+// /thanks/ must not fire a fake purchase.
+(function(){
+  var tx=new URLSearchParams(location.search).get('tx');
+  var started=0;try{started=+localStorage.getItem('akp_checkout_started')||0;}catch(e){}
+  var fresh=started&&Date.now()-started<2*60*60*1000;
+  if(!tx&&!fresh){mrEvent('thanks_view_no_checkout',{});return;}
+  var txn=tx||('akp-'+started);
+  var seen='akp_purchase_'+txn;
+  try{if(localStorage.getItem(seen))return;localStorage.setItem(seen,'1');localStorage.removeItem('akp_checkout_started');}catch(e){}
   gtag('event','purchase',{transaction_id:txn,currency:'USD',value:29,items:[{item_id:'adhd-kids-pack',item_name:'ADHD Kids Pack',price:29,quantity:1}]});
   mrEvent('purchase_return',{value:29,currency:'USD'});
-}
+})();
 </script>
 <h1>Thank you. Your pack is on its way.</h1>
 <p class="lede">We email the ADHD Kids Pack to your PayPal email address within 24 hours, usually the same day.</p>
@@ -204,10 +212,10 @@ if(!sessionStorage.getItem('mr_purchase_fired')){
 
 
 <div class="card noprint"><h3>Share this with a parent who needs it</h3><p>
-<a class="cta alt" target="_blank" rel="noopener" onclick="mrEvent('share',{method:'pinterest'})" href="https://pinterest.com/pin/create/button/?url=https://adhdkidspack.com/thanks/%3Futm_source%3Dpinterest%26utm_medium%3Dsocial%26utm_campaign%3Dshare&media=https://adhdkidspack.com/og.png&description=Your%20ADHD%20Kids%20Pack%20is%20on%20its%20way%20by%20email%20within%2024%20hours.">Pin it</a>
-<a class="cta alt" target="_blank" rel="noopener" onclick="mrEvent('share',{method:'facebook'})" href="https://www.facebook.com/sharer/sharer.php?u=https://adhdkidspack.com/thanks/%3Futm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dshare">Facebook</a>
-<a class="cta alt" target="_blank" rel="noopener" onclick="mrEvent('share',{method:'x'})" href="https://twitter.com/intent/tweet?text=Thank%20You%20|%20ADHD%20Kids%20Pack&url=https://adhdkidspack.com/thanks/%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dshare">X</a>
-<button class="cta alt" onclick="navigator.clipboard&&navigator.clipboard.writeText('https://adhdkidspack.com/thanks/?utm_source=copy&utm_medium=social&utm_campaign=share');mrEvent('share',{method:'copy'});alert('Link copied')">Copy link</button></p></div>
+<a class="cta alt" target="_blank" rel="noopener" onclick="mrEvent('share',{method:'pinterest'})" href="https://pinterest.com/pin/create/button/?url=https://adhdkidspack.com/%3Futm_source%3Dpinterest%26utm_medium%3Dsocial%26utm_campaign%3Dshare&media=https://adhdkidspack.com/og.png&description=Free%20school%20help%20letter%20and%20meeting%20checklist%20for%20parents%20of%20kids%20with%20ADHD.">Pin it</a>
+<a class="cta alt" target="_blank" rel="noopener" onclick="mrEvent('share',{method:'facebook'})" href="https://www.facebook.com/sharer/sharer.php?u=https://adhdkidspack.com/%3Futm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dshare">Facebook</a>
+<a class="cta alt" target="_blank" rel="noopener" onclick="mrEvent('share',{method:'x'})" href="https://twitter.com/intent/tweet?text=Free%20school%20help%20letter%20for%20parents%20of%20kids%20with%20ADHD&url=https://adhdkidspack.com/%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dshare">X</a>
+<button class="cta alt" onclick="navigator.clipboard&&navigator.clipboard.writeText('https://adhdkidspack.com/?utm_source=copy&utm_medium=social&utm_campaign=share');mrEvent('share',{method:'copy'});alert('Link copied')">Copy link</button></p></div>
 <footer>
 <p><strong>ADHD Kids Pack</strong> is educational information and fill-in templates for parents. It is not medical advice, not legal advice, and not a diagnosis or treatment. School processes vary by state, province, district, and board. For disputes or complex cases, consider a local advocate or lawyer.</p>
 <nav class="pages"><a href="../">The pack</a><a href="../adhd-test/">ADHD signal check</a><a href="../meeting-prep-checklist/">Meeting checklist</a><a href="../school-help-letter/">School help letter</a><span data-loc="us"><a href="../iep-request-letter-adhd/">US IEP letter</a><a href="../504-accommodations-adhd/">US 504 checklist</a></span><span data-loc="on"><a href="../iprc-request-letter-ontario/">Ontario IPRC letter</a></span></nav>
