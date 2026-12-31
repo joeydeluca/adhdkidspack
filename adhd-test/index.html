@@ -352,10 +352,17 @@ function scoreTest(e){
  if(settings<2)gaps.push('seen in fewer than 2 settings');
  if(impMax<2)gaps.push('impact is still low');
  if(!longEnough)gaps.push('pattern is under 6 months or unsure');
- var other=[].map.call(document.querySelectorAll('input[name=other]:checked'),function(x){return x.value;});
- mrEvent('screener_completed',{result_level:level,age_band:age});
+ var onset=document.querySelector('input[name=onset]:checked').value;
+ var onsetText={yes:'Yes, first noticed before age 12',no:'No, first noticed at age 12 or later',unsure:'Not sure when first noticed',young:'Child is under 12'}[onset];
+ var otherLabels={sleep:'poor sleep, snoring, or very tired days',anxiety:'worry, sadness, or big mood changes',learning:'reading, writing, or math is much harder',senses:'possible hearing or vision problems',change:'recent move, loss, conflict, or trauma',health:'tics, seizures, head injury, or other health issues'};
+ var other=[].map.call(document.querySelectorAll('input[name=other]:checked'),function(x){return otherLabels[x.value]||x.value;});
+ var settingLabels={home:'at home',school:'at school (teacher reports too)',activities:'sports, clubs, or playdates',family:'with family or in public'};
+ var settingList=[].map.call(document.querySelectorAll('input[name=setting]:checked'),function(x){return settingLabels[x.value]||x.value;});
+ var durText={under6:'under 6 months', '6to12':'6-12 months',over12:'over a year',unsure:'not sure'}[dur];
+ var impText=IMPACT.map(function(x){return x[1]+': '+['not at all','a little','quite a bit','a lot'][+document.querySelector('input[name=imp_'+x[0]+']:checked').value];}).join('; ');
+ mrEvent('screener_completed',{result_level:level});
  mrEvent('screener_result_level',{result_level:level});
- var summary='ADHD Kids Pack preliminary signal check (not a diagnosis)\nAge band: '+age+'\nFocus: '+A.often+'/9 often or very often\nEnergy/impulse: '+B.often+'/9 often or very often\nSettings ticked: '+settings+'\nHighest impact: '+impMax+'/3\nDuration: '+dur+'\nSignal: '+label+'\nNote: preliminary signal only. Discuss with doctor and school.';
+ var summary='ADHD Kids Pack preliminary signal check (not a diagnosis)\nAge band: '+age+'\nFocus: '+A.often+'/9 often or very often\nEnergy/impulse: '+B.often+'/9 often or very often\nWhere seen: '+(settingList.length?settingList.join(', '):'none ticked')+'\nImpact: '+impText+'\nHow long: '+durText+'\nFirst noticed before age 12? '+onsetText+'\nOther possible factors ticked: '+(other.length?other.join('; '):'none')+'\nSignal: '+label+'\nNote: preliminary signal only. Discuss with doctor and school.';
  var el=document.getElementById('result');
  el.innerHTML='<div class="card"><div class="eyebrow" style="color:#D98A12">Your preliminary signal</div>'+
  '<p class="sig">'+label+'</p><p>'+pattern+'</p>'+
@@ -363,7 +370,8 @@ function scoreTest(e){
  '<p><strong>Energy and impulse:</strong> '+B.often+' of 9 often or very often</p><div class="bar"><i style="width:'+(B.often/9*100)+'%"></i></div>'+
  (gaps.length?'<p class="note">What keeps this from a stronger signal: '+gaps.join('; ')+'. Clinicians look for pattern, place, impact, and time together.</p>':'')+
  (age==='4-5'?'<p class="note"><strong>Age 4–5 caution:</strong> many of these behaviors are typical at this age. Teacher input and impact matter more than this score.</p>':'')+
- (other.length?'<p class="note">You also ticked other possible factors ('+other.join(', ')+'). Tell the doctor. They can look like ADHD or sit alongside it.</p>':'')+
+ (onset==='no'?'<p class="note"><strong>Worth telling the doctor:</strong> you first noticed this at age 12 or later. Clinicians ask whether signs were present before age 12, so bring any earlier report cards or teacher notes you have.</p>':'')+
+ (other.length?'<p class="note">You also ticked other possible factors ('+other.join('; ')+'). Tell the doctor. They can look like ADHD or sit alongside it. They are included in the summary below.</p>':'')+
  '<h3>What to do next</h3>'+nextSteps(level)+
  '<div class="grid"><div class="card"><h3>Free sample</h3><p>Letter and checklist for your location, in 2 minutes.</p><p><a class="cta alt" href="../#sample">Get the free sample</a></p></div>'+
  '<div class="card"><h3>Full pack, $29 once</h3><p>Observation log, teacher email, letters, meeting questions, tracker.</p><p><a class="cta" href="../#buy">See the $29 pack</a></p></div></div>'+
