@@ -60,6 +60,15 @@ body.loc-us span[data-loc="us"],body.loc-on span[data-loc="on"],body.loc-ca span
 .bar{height:16px;background:#EFE7D3;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--amber)}
 .sig{font-size:30px;font-weight:900}.prog{height:10px;background:#EFE7D3;border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--navy);width:0}
 @media(max-width:700px){.opts{grid-template-columns:1fr 1fr}.checks{grid-template-columns:1fr}}
+#summary-print{display:none}
+@media print{
+ body.has-result .wrap>*:not(#result){display:none!important}
+ body.has-result #loc-suggest{display:none!important}
+ #result .noprint{display:none!important}
+ #summary-print{display:block;white-space:pre-wrap;border:1px solid #D8CFB8;border-radius:12px;padding:14px 16px;margin:12px 0;font-size:15px}
+ #result .card{box-shadow:none;border:none;padding:0}
+ .bar{border:1px solid #D8CFB8}
+}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J7N62H3L1K"></script>
 <script>
@@ -368,11 +377,13 @@ function scoreTest(e){
  (onset==='no'?'<p class="note"><strong>Worth telling the doctor:</strong> you first noticed this at age 12 or later. Clinicians ask whether signs were present before age 12, so bring any earlier report cards or teacher notes you have.</p>':'')+
  (other.length?'<p class="note">You also ticked other possible factors ('+other.join('; ')+'). Tell the doctor. They can look like ADHD or sit alongside it. They are included in the summary below.</p>':'')+
  '<h3>What to do next</h3>'+nextSteps(level)+
- '<div class="grid"><div class="card"><h3>Free sample</h3><p>Letter and checklist for your location, in 2 minutes.</p><p><a class="cta alt" href="../#sample">Get the free sample</a></p></div>'+
+ '<div class="grid noprint"><div class="card"><h3>Free sample</h3><p>Letter and checklist for your location, in 2 minutes.</p><p><a class="cta alt" href="../#sample">Get the free sample</a></p></div>'+
  '<div class="card"><h3>Full pack, $29 once</h3><p>Observation log, teacher email, letters, meeting questions, tracker.</p><p><a class="cta" href="../#buy">See the $29 pack</a></p></div></div>'+
- '<label>Copy this summary for the doctor or school (no name, nothing stored)</label><textarea class="letter" id="summary" style="min-height:180px">'+summary+'</textarea>'+
- '<p><button class="cta alt" type="button" onclick="mrCopy(\'summary\')">Copy summary</button> <button class="cta alt" type="button" onclick="window.print()">Print</button></p>'+
+ '<label class="noprint">Copy this summary for the doctor or school (no name, nothing stored)</label><textarea class="letter noprint" id="summary" style="min-height:180px" oninput="document.getElementById(\'summary-print\').textContent=this.value">'+summary+'</textarea>'+
+ '<div id="summary-print" aria-hidden="true">'+summary+'</div>'+
+ '<p class="noprint"><button class="cta alt" type="button" onclick="mrCopy(\'summary\')">Copy summary</button> <button class="cta alt" type="button" onclick="window.print()">Print result</button></p>'+
  '<p class="small">Preliminary signal only, not a diagnosis or medical advice. If you are worried, ask anyway. A checklist never overrules a parent or a clinician.</p></div>';
+ document.body.classList.add('has-result');
  el.style.display='block';
  el.scrollIntoView({behavior:'smooth'});
  return false;
