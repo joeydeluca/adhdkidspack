@@ -104,7 +104,20 @@ const AUDIT = `(() => {
       fails.push('OVERFLOW element past right edge (' + Math.round(r.right) + ' > ' + innerWidth + '): ' + label(el));
   });
 
-  // 4. Location: only own insert cards visible
+  // 4. Internal language must never reach parents
+  const banned = ['insert','dead end','wrong-province','trap','universal core','core pack','core tools','funnel','module','agnostic','kill test','whole system','generic letter','location-free'];
+  const bodyText = (document.body.innerText || '').toLowerCase();
+  banned.forEach(w => { if (bodyText.includes(w)) fails.push('INTERNAL LANGUAGE in copy: "' + w + '"'); });
+  const raw = document.documentElement.innerHTML.toLowerCase();
+  ['letter insert','generic school','universal pack','dead end','wrong-province'].forEach(w => {
+    if (raw.includes(w)) fails.push('INTERNAL LANGUAGE in page source/dynamic copy: "' + w + '"'); });
+  if (location.pathname === '/' || location.pathname.endsWith('/adhdkidspack/')) {
+    const bc = document.getElementById('buy-confirm');
+    if (!bc || !bc.textContent.trim()) fails.push('BUY: place confirmation missing/empty');
+    if (!document.getElementById('buy-place-select')) fails.push('BUY: place select missing');
+  }
+
+  // 5. Location: only own cards visible
   const loc = (document.body.className.match(/loc-(any|us|on|ca)/) || [])[1];
   if (loc) document.querySelectorAll('[data-loc]').forEach(el => {
     if (visible(el) && el.dataset.loc !== loc && el.dataset.loc !== 'any')
@@ -199,6 +212,9 @@ async function main() {
   const jobs = [];
   for (const vp of VIEWPORTS) for (const page of PAGES) jobs.push({ vp, page, loc: null });
   for (const loc of LOCS) jobs.push({ vp: VIEWPORTS[0], page: '/', loc });
+  jobs.push({ vp: VIEWPORTS[0], page: '/iep-request-letter-adhd/', loc: 'on', expectBanner: true });
+  jobs.push({ vp: VIEWPORTS[0], page: '/iprc-request-letter-ontario/', loc: 'us', expectBanner: true });
+  jobs.push({ vp: VIEWPORTS[0], page: '/iep-request-letter-adhd/', loc: 'us', expectBanner: false });
 
   for (const job of jobs) {
     await send('Emulation.setDeviceMetricsOverride',
@@ -212,6 +228,23 @@ async function main() {
     const { result } = await send('Runtime.evaluate',
       { expression: AUDIT, returnByValue: true }, sessionId);
     const fails = result?.result?.value || ['AUDIT ERROR ' + JSON.stringify(result).slice(0, 300)];
+    if (job.expectBanner !== undefined) {
+      const b = await send('Runtime.evaluate', { expression: `document.body.innerText.includes('Quick check:')`, returnByValue: true }, sessionId);
+      const has = !!b.result?.result?.value;
+      if (has !== job.expectBanner) fails.push('MISMATCH BANNER expected=' + job.expectBanner + ' got=' + has);
+    }
+    // Every internal link/anchor must land somewhere real
+    const lr = await send('Runtime.evaluate', { expression: `[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'))`, returnByValue: true }, sessionId);
+    for (const href of (lr.result?.result?.value || [])) {
+      if (!href || /^(https?:|mailto:|tel:)/.test(href)) continue;
+      const u = new URL(href, base + job.page);
+      try {
+        const r = await fetch(u.origin + u.pathname);
+        if (!r.ok) { fails.push('DEAD LINK ' + href + ' -> HTTP ' + r.status); continue; }
+        if (u.hash) { const html = await r.text();
+          if (!html.includes('id="' + u.hash.slice(1) + '"')) fails.push('DEAD ANCHOR ' + href); }
+      } catch (e) { fails.push('DEAD LINK ' + href + ' fetch failed'); }
+    }
     const slug = (job.page === '/' ? 'home' : job.page.replace(/\//g, '')) +
       '-' + job.vp.name + (job.loc ? '-loc-' + job.loc : '');
     const shot = await send('Page.captureScreenshot', { format: 'png' }, sessionId);

@@ -82,18 +82,18 @@ function mrLoc(){
 }
 function mrLocLabel(loc,province){
  if(loc==='on')return 'Ontario';
- if(loc==='ca')return province?'Elsewhere ('+province+')':'Elsewhere';
- if(loc==='any')return 'Everywhere (universal core)';
+ if(loc==='ca')return province?province:'Another place';
+ if(loc==='any')return 'Not sure yet';
  return 'US';
 }
 function mrEvent(name,extra){var d={product:'adhd_kids_pack',page:location.pathname,location:mrLoc()};['utm_source','utm_medium','utm_campaign'].forEach(function(k){var v=sessionStorage.getItem('mr_'+k);if(v)d[k]=v;});if(extra)for(var k in extra)d[k]=extra[k];gtag('event',name,d);}
-function setLoc(loc,src){akpEffectiveLoc=loc;try{localStorage.setItem('akp_loc_v2',loc);}catch(e){}document.body.className='loc-'+loc;document.querySelectorAll('.loc-switch button').forEach(function(b){b.classList.toggle('on',b.dataset.locbtn===loc)});var sg=document.getElementById('loc-suggest');if(sg)sg.style.display='none';document.querySelectorAll('select[name=insert]').forEach(function(x){x.value=loc});mrEvent('location_selected',{location:loc,source:src||'switcher'});}
+function setLoc(loc,src){akpEffectiveLoc=loc;try{localStorage.setItem('akp_loc_v2',loc);}catch(e){}document.body.className='loc-'+loc;document.querySelectorAll('.loc-switch button').forEach(function(b){b.classList.toggle('on',b.dataset.locbtn===loc)});var sg=document.getElementById('loc-suggest');if(sg)sg.style.display='none';document.querySelectorAll('select[name=insert]').forEach(function(x){x.value=loc});mrEvent('location_selected',{location:loc,source:src||'switcher'});akpBuyConfirm();}
 function akpShowSuggest(sugg){
  if(!sugg||sugg==='any')return;
  var label=sugg==='on'?'Ontario':(sugg==='ca'?'outside Ontario':'the United States');
  var el=document.getElementById('loc-suggest');
  if(!el){el=document.createElement('div');el.id='loc-suggest';el.className='loc-suggest noprint';var h=document.querySelector('header.top');if(h&&h.parentNode)h.parentNode.insertBefore(el,h.nextSibling);}
- el.innerHTML='Looks like you may be in <strong>'+label+'</strong>. The core pack works everywhere. Want the '+label+' letter insert shown first? <button onclick="setLoc(\''+sugg+'\',\'suggestion\')">Yes, show it</button><button onclick="this.parentNode.style.display=\'none\'">Stay everywhere</button>';
+ el.innerHTML='Works anywhere. The letter adapts to your place. Looks like you may be in <strong>'+label+'</strong>. Show letters for '+label+' first? <button onclick="setLoc(\''+sugg+'\',\'suggestion\')">Yes</button><button onclick="this.parentNode.style.display=\'none\'">Keep it general</button>';
  el.style.display='block';
 }
 function initLoc(force){
@@ -119,6 +119,7 @@ function initLoc(force){
    }
  }
  if(force&&force!==saved)setLoc(force,'page');
+ akpBuyConfirm();akpMismatch();
 }
 function mrEmail(form,type){
  var email=(form.email&&form.email.value||'').trim();
@@ -134,25 +135,54 @@ function mrEmail(form,type){
   if(!province){alert('Please enter your province, state, or country so we notify you for the right place.');if(form.province)form.province.focus();return false;}
   try{sessionStorage.setItem('akp_province',province);}catch(e){}
   mrEvent('province_notify_signup',{method:'mailto',form_type:'province_notify',location:'ca',province:province});
-  s=encodeURIComponent('ADHD Kids Pack local insert notify ('+province+')');
-  b=encodeURIComponent('Please notify me when a local letter insert is ready for '+province+'. I understand the universal core pack is available now. My email is '+email+'. Location: Elsewhere ('+province+').');
+  s=encodeURIComponent('ADHD Kids Pack: letter for '+province);
+  b=encodeURIComponent('Please email me when a letter written for '+province+' is ready. I know the pack works anywhere now. My email is '+email+'. Place: '+province+'.');
  }else{
   var loc=(form.insert&&form.insert.value)||mrLoc();
   var place=(form.place&&form.place.value||'').trim();
   var label=mrLocLabel(loc,loc==='ca'?(place||province):'');
   mrEvent('email_signup',{method:'mailto',form_type:'free_sample',location:loc,insert:loc});
   s=encodeURIComponent('ADHD Kids Pack free sample ('+label+')');
-  b=encodeURIComponent('Please send me the free sample: universal checklist plus the '+label+' letter insert. My email is '+email+'. Location: '+label+'.');
+  b=encodeURIComponent('Please send me the free sample: meeting checklist plus the right letter for my place ('+label+'). My email is '+email+'. Place: '+label+'.');
  }
  if(done)done.style.display='block';
  window.location.href='mailto:support@adhdkidspack.com?subject='+s+'&body='+b;
  return false;
 }
-function mrCheckout(form){var loc=mrLoc();try{if(form&&form.custom)form.custom.value='adhd_kids_pack_'+loc;}catch(e){}mrEvent('checkout_started',{location:loc,insert:loc,value:29,currency:'USD'});gtag('event','begin_checkout',{currency:'USD',value:29,items:[{item_id:'adhd-kids-pack',item_name:'ADHD Kids Pack',price:29,quantity:1}]});return true;}
+function akpBuyConfirm(){
+ var el=document.getElementById('buy-confirm');if(!el)return;
+ var loc=mrLoc();var placeEl=document.getElementById('buy-place');var place=placeEl?placeEl.value.trim():'';
+ var msg={any:'Your pack will include a letter that works anywhere, with blanks for your local school terms. You can tell us your place later and we swap it free.',
+  us:'Your pack will include the US letters: IEP evaluation request and 504 meeting request.',
+  on:'Your pack will include the Ontario letters: IPRC request and IEP meeting request.',
+  ca:'Your pack works anywhere today. Your letter will have blanks for your local school terms'+(place?' for '+place:'')+', and we email you a letter written for your place free when it is ready.'}[loc];
+ el.textContent=msg;
+}
+document.addEventListener('DOMContentLoaded',function(){akpBuyConfirm();var p=document.getElementById('buy-place');if(p)p.addEventListener('input',akpBuyConfirm);});
+function mrCheckout(form){
+ var loc=(form&&form.insert&&form.insert.value)||mrLoc();
+ var place=(form&&form.place&&form.place.value||'').trim();
+ if(loc==='ca'&&!place){alert('Please tell us your province, state, or country so we send the right letter.');if(form.place)form.place.focus();return false;}
+ try{if(form&&form.custom)form.custom.value='adhd_kids_pack_'+loc+(place?'_'+place.toLowerCase().replace(/[^a-z0-9]+/g,'-'):'');}catch(e){}
+ mrEvent('checkout_started',{location:loc,value:29,currency:'USD'});
+ gtag('event','begin_checkout',{currency:'USD',value:29,items:[{item_id:'adhd-kids-pack',item_name:'ADHD Kids Pack',price:29,quantity:1}]});
+ return true;
+}
+function akpMismatch(){
+ var saved=akpSavedLoc();if(!saved||saved==='any')return;
+ var p=location.pathname;
+ var pageLoc=/iep-request|504-accommodations/.test(p)?'us':(/iprc-request/.test(p)?'on':null);
+ if(!pageLoc||pageLoc===saved)return;
+ var root=p.indexOf('/adhdkidspack/')>-1?'':'../';
+ var mine=saved==='on'?'<a href="'+root+'iprc-request-letter-ontario/">Ontario IPRC letter</a>':(saved==='us'?'<a href="'+root+'iep-request-letter-adhd/">US IEP letter</a>':'<a href="'+root+'school-help-letter/">letter for any school</a>');
+ var el=document.createElement('div');el.className='note noprint';el.setAttribute('role','status');
+ el.innerHTML='<strong>Quick check:</strong> this page is written for '+(pageLoc==='us'?'US':'Ontario')+' schools, and you picked '+(saved==='on'?'Ontario':saved==='us'?'the United States':'another place')+'. Works anywhere either way. For your place, use the '+mine+' or the <a href="'+root+'school-help-letter/">letter for any school</a>.';
+ var h=document.querySelector('header.top');if(h&&h.parentNode)h.parentNode.insertBefore(el,h.nextSibling);
+}
 function mrCopy(id){var t=document.getElementById(id);t.select();document.execCommand('copy');mrEvent('sample_downloaded',{method:'copy'});alert('Copied. Paste it into your email or document and edit before sending.');}
 </script>
 </head><body><div class="wrap">
-<header class="top"><div class="logo">ADHD Kids <span>Pack</span></div><div class="loc-switch" role="group" aria-label="Choose your location"><button data-locbtn="any" onclick="setLoc('any')">🌍 Everywhere</button><button data-locbtn="us" onclick="setLoc('us')">🇺🇸 US</button><button data-locbtn="on" onclick="setLoc('on')">🇨🇦 Ontario</button><button data-locbtn="ca" onclick="setLoc('ca')">Elsewhere</button></div><a href="../#buy" class="noprint"><b>Get the $29 pack</b></a></header>
+<header class="top"><div class="logo">ADHD Kids <span>Pack</span></div><div class="loc-switch" role="group" aria-label="Choose your location"><button data-locbtn="any" onclick="setLoc('any')">🌍 Everywhere</button><button data-locbtn="us" onclick="setLoc('us')">🇺🇸 US</button><button data-locbtn="on" onclick="setLoc('on')">🇨🇦 Ontario</button><button data-locbtn="ca" onclick="setLoc('ca')">Elsewhere</button></div><a href="mailto:support@adhdkidspack.com" class="noprint"><b>Questions? Email us</b></a></header>
 
 <script>
 mrEvent('pack_viewed',{page_type:'thanks'});
@@ -168,8 +198,8 @@ if(!sessionStorage.getItem('mr_purchase_fired')){
 <div class="card">
 <p><strong>Not arrived after 24 hours?</strong> Check spam, then email support@adhdkidspack.com with your PayPal receipt and we will resend it.</p>
 <p><strong>Changed your mind?</strong> 14-day money-back guarantee. Email us and we refund you.</p>
-<p>While you wait, start with the free tools:</p>
-<nav class="pages"><a href="../">The pack</a><a href="../adhd-test/">ADHD signal check</a><a href="../meeting-prep-checklist/">Meeting checklist</a><a href="../school-help-letter/">School help letter</a><span data-loc="us"><a href="../iep-request-letter-adhd/">IEP letter</a><a href="../504-accommodations-adhd/">504 checklist</a></span><span data-loc="on"><a href="../iprc-request-letter-ontario/">IPRC letter</a></span></nav>
+<p>While you wait, start with the free tools:</p><p><a class="cta alt" href="../school-help-letter/">School help letter</a> <a class="cta alt" href="../meeting-prep-checklist/">Meeting checklist</a> <a class="cta alt" href="../adhd-test/">ADHD signal check</a></p><p></p>
+<nav class="pages"><a href="../">The pack</a><a href="../adhd-test/">ADHD signal check</a><a href="../meeting-prep-checklist/">Meeting checklist</a><a href="../school-help-letter/">School help letter</a><span data-loc="us"><a href="../iep-request-letter-adhd/">US IEP letter</a><a href="../504-accommodations-adhd/">US 504 checklist</a></span><span data-loc="on"><a href="../iprc-request-letter-ontario/">Ontario IPRC letter</a></span></nav>
 </div>
 
 
@@ -180,8 +210,8 @@ if(!sessionStorage.getItem('mr_purchase_fired')){
 <button class="cta alt" onclick="navigator.clipboard&&navigator.clipboard.writeText('https://adhdkidspack.com/thanks/?utm_source=copy&utm_medium=social&utm_campaign=share');mrEvent('share',{method:'copy'});alert('Link copied')">Copy link</button></p></div>
 <footer>
 <p><strong>ADHD Kids Pack</strong> is educational information and fill-in templates for parents. It is not medical advice, not legal advice, and not a diagnosis or treatment. School processes vary by state, province, district, and board. For disputes or complex cases, consider a local advocate or lawyer.</p>
-<nav class="pages"><a href="../">The pack</a><a href="../adhd-test/">ADHD signal check</a><a href="../meeting-prep-checklist/">Meeting checklist</a><a href="../school-help-letter/">School help letter</a><span data-loc="us"><a href="../iep-request-letter-adhd/">IEP letter</a><a href="../504-accommodations-adhd/">504 checklist</a></span><span data-loc="on"><a href="../iprc-request-letter-ontario/">IPRC letter</a></span></nav>
+<nav class="pages"><a href="../">The pack</a><a href="../adhd-test/">ADHD signal check</a><a href="../meeting-prep-checklist/">Meeting checklist</a><a href="../school-help-letter/">School help letter</a><span data-loc="us"><a href="../iep-request-letter-adhd/">US IEP letter</a><a href="../504-accommodations-adhd/">US 504 checklist</a></span><span data-loc="on"><a href="../iprc-request-letter-ontario/">Ontario IPRC letter</a></span></nav>
 <p>Questions or refunds: support@adhdkidspack.com</p>
 </footer>
 
-</div><div class="sticky"><b>Free sample, then $29 pack</b><a class="cta" href="../#buy">Get prepared</a></div></body></html>
+</div><div class="sticky"><b>Start with the free letter</b><a class="cta" href="../school-help-letter/">Write it free</a></div></body></html>
