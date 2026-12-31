@@ -110,7 +110,7 @@ function initLoc(force){
  document.querySelectorAll('select[name=insert]').forEach(function(x){x.value=guess});
  if(!saved&&!force){
    var sugg=akpDetectLoc();
-   mrEvent('location_suggested',{location:'any',suggested:sugg,source:'auto_detect',timezone:tz});
+   mrEvent('location_suggested',{location:'any',suggested:sugg,source:'auto_detect'});
    akpShowSuggest(sugg);
  }
  if(force&&force!==saved)setLoc(force,'page');
@@ -129,7 +129,7 @@ function mrEmail(form,type){
  if(type==='notify'){
   if(!province){alert('Please enter your province, state, or country so we notify you for the right place.');if(form.province)form.province.focus();return false;}
   try{sessionStorage.setItem('akp_province',province);}catch(e){}
-  mrEvent('province_notify_signup',{method:'mailto',form_type:'province_notify',location:'ca',province:province});
+  mrEvent('province_notify_signup',{method:'mailto',form_type:'province_notify',location:'ca'});
   s=encodeURIComponent('ADHD Kids Pack: letter for '+province);
   b=encodeURIComponent('Please email me when a letter written for '+province+' is ready. I know the pack works anywhere now. My email is '+email+'. Place: '+province+'.');
  }else{
