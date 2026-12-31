@@ -1,7 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADHD Kids Pack: Walk Into the School Meeting Prepared</title><meta name="description" content="The school meeting is coming. Free letter and checklist in 2 minutes, no diagnosis needed to ask in writing. US or Ontario path. $29 pack, no account, stores no child data.">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADHD Kids Pack: Walk Into the School Meeting Prepared</title><meta name="description" content="The school meeting is coming. Free letter and checklist in 2 minutes, no diagnosis needed to ask in writing. Works everywhere, with US and Ontario letter inserts. $29 pack, no account, stores no child data.">
 <link rel="canonical" href="https://adhdkidspack.com/">
-<meta property="og:title" content="ADHD Kids Pack: Walk Into the School Meeting Prepared"><meta property="og:description" content="The school meeting is coming. Free letter and checklist in 2 minutes, no diagnosis needed to ask in writing. US or Ontario path. $29 pack, no account, stores no child data."><meta property="og:type" content="website"><meta property="og:url" content="https://adhdkidspack.com/"><meta property="og:image" content="https://adhdkidspack.com/og.svg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="ADHD Kids Pack">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ADHD Kids Pack: Walk Into the School Meeting Prepared"><meta name="twitter:description" content="The school meeting is coming. Free letter and checklist in 2 minutes, no diagnosis needed to ask in writing. US or Ontario path. $29 pack, no account, stores no child data."><meta name="twitter:image" content="https://adhdkidspack.com/og.svg">
+<meta property="og:title" content="ADHD Kids Pack: Walk Into the School Meeting Prepared"><meta property="og:description" content="The school meeting is coming. Free letter and checklist in 2 minutes, no diagnosis needed to ask in writing. Works everywhere, with US and Ontario letter inserts. $29 pack, no account, stores no child data."><meta property="og:type" content="website"><meta property="og:url" content="https://adhdkidspack.com/"><meta property="og:image" content="https://adhdkidspack.com/og.svg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="ADHD Kids Pack">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ADHD Kids Pack: Walk Into the School Meeting Prepared"><meta name="twitter:description" content="The school meeting is coming. Free letter and checklist in 2 minutes, no diagnosis needed to ask in writing. Works everywhere, with US and Ontario letter inserts. $29 pack, no account, stores no child data."><meta name="twitter:image" content="https://adhdkidspack.com/og.svg">
 <meta name="pinterest-rich-pin" content="true"><meta property="article:author" content="ADHD Kids Pack">
 
 
@@ -40,8 +40,9 @@ details{background:#fff;border:1px solid #E8DFC9;border-radius:14px;padding:16px
 footer{border-top:1px solid #E8DFC9;margin-top:36px;padding-top:16px;font-size:13px;color:var(--mut)}
 nav.pages a{margin-right:12px;font-weight:700;color:var(--navy)}
 .acc label{font-weight:400;display:flex;gap:10px}.acc input{width:18px;height:18px;flex:none}
-[data-loc]{display:none}body.loc-us [data-loc="us"],body.loc-on [data-loc="on"],body.loc-ca [data-loc="ca"]{display:block}
-body.loc-us span[data-loc="us"],body.loc-on span[data-loc="on"],body.loc-ca span[data-loc="ca"]{display:inline}
+[data-loc]{display:none}body.loc-us [data-loc="us"],body.loc-on [data-loc="on"],body.loc-ca [data-loc="ca"],body.loc-any [data-loc="any"],[data-loc="any"]{display:block}
+body.loc-us span[data-loc="us"],body.loc-on span[data-loc="on"],body.loc-ca span[data-loc="ca"],span[data-loc="any"]{display:inline}
+.loc-suggest{background:#fff;border:1px solid #E8DFC9;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:14px}.loc-suggest button{margin-left:8px;padding:6px 12px;border-radius:999px;border:2px solid var(--navy);background:#fff;font-weight:800;cursor:pointer;color:var(--navy)}
 @media print{.sticky,header.top,footer,.noprint{display:none}body{background:#fff}}
 /*contrast-fix*/body,p,li,h1,h2,h3,h4,label,summary,details,.card,.note,.q,.trust span{color:var(--ink)}.hero,.hero p,.hero h1,.hero li{color:#fff}.hero .lede{color:#E7ECF5}.small,footer{color:#3F4C63}input,textarea,select{color:#1B2A4A;background:#fff}a{color:#8A5200}.hero a.cta{color:var(--navy)!important}.sticky b{color:#fff}
 </style>
@@ -65,35 +66,49 @@ function mrLoc(){
  if(akpEffectiveLoc)return akpEffectiveLoc;
  var saved=akpSavedLoc();
  if(saved){akpEffectiveLoc=saved;return saved;}
- try{var m=(document.body&&document.body.className||'').match(/\bloc-(us|on|ca)\b/);if(m){akpEffectiveLoc=m[1];return m[1];}}catch(e){}
- akpEffectiveLoc=akpDetectLoc();
+ try{var m=(document.body&&document.body.className||'').match(/\bloc-(any|us|on|ca)\b/);if(m){akpEffectiveLoc=m[1];return m[1];}}catch(e){}
+ akpEffectiveLoc='any';
  return akpEffectiveLoc;
 }
 function mrLocLabel(loc,province){
  if(loc==='on')return 'Ontario';
- if(loc==='ca')return province?'Other province ('+province+')':'Other province';
+ if(loc==='ca')return province?'Elsewhere ('+province+')':'Elsewhere';
+ if(loc==='any')return 'Everywhere (universal core)';
  return 'US';
 }
 function mrEvent(name,extra){var d={product:'adhd_kids_pack',page:location.pathname,location:mrLoc()};['utm_source','utm_medium','utm_campaign'].forEach(function(k){var v=sessionStorage.getItem('mr_'+k);if(v)d[k]=v;});if(extra)for(var k in extra)d[k]=extra[k];gtag('event',name,d);}
-function setLoc(loc,src){akpEffectiveLoc=loc;try{localStorage.setItem('akp_loc_v2',loc);}catch(e){}document.body.className='loc-'+loc;document.querySelectorAll('.loc-switch button').forEach(function(b){b.classList.toggle('on',b.dataset.locbtn===loc)});mrEvent('location_selected',{location:loc,source:src||'switcher'});}
+function setLoc(loc,src){akpEffectiveLoc=loc;try{localStorage.setItem('akp_loc_v2',loc);}catch(e){}document.body.className='loc-'+loc;document.querySelectorAll('.loc-switch button').forEach(function(b){b.classList.toggle('on',b.dataset.locbtn===loc)});var sg=document.getElementById('loc-suggest');if(sg)sg.style.display='none';document.querySelectorAll('select[name=insert]').forEach(function(x){x.value=loc});mrEvent('location_selected',{location:loc,source:src||'switcher'});}
+function akpShowSuggest(sugg){
+ if(!sugg||sugg==='any')return;
+ var label=sugg==='on'?'Ontario':(sugg==='ca'?'outside Ontario':'the United States');
+ var el=document.getElementById('loc-suggest');
+ if(!el){el=document.createElement('div');el.id='loc-suggest';el.className='loc-suggest noprint';var h=document.querySelector('header.top');if(h&&h.parentNode)h.parentNode.insertBefore(el,h.nextSibling);}
+ el.innerHTML='Looks like you may be in <strong>'+label+'</strong>. The core pack works everywhere. Want the '+label+' letter insert shown first? <button onclick="setLoc(\''+sugg+'\',\'suggestion\')">Yes, show it</button><button onclick="this.parentNode.style.display=\'none\'">Stay everywhere</button>';
+ el.style.display='block';
+}
 function initLoc(force){
  var saved=akpSavedLoc();
  var tz='';try{tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').toLowerCase();}catch(e){}
- var guess=force||saved||akpDetectLoc();
+ var guess=force||saved||'any';
  akpEffectiveLoc=guess;
  document.body.className='loc-'+guess;
  document.querySelectorAll('.loc-switch button').forEach(function(b){b.classList.toggle('on',b.dataset.locbtn===guess)});
- if(!saved&&!force)mrEvent('location_selected',{location:guess,source:'auto_detect',timezone:tz});
- if(force&&force!==saved)setLoc(force,'page');
- if(!saved&&!force&&navigator.permissions&&navigator.geolocation){
-  navigator.permissions.query({name:'geolocation'}).then(function(st){
-   if(st.state==='granted'){navigator.geolocation.getCurrentPosition(function(pos){
-     var la=pos.coords.latitude, lo=pos.coords.longitude;
-     var loc=(la>41.6&&la<57&&lo>-95.2&&lo<-74)?'on':(la>41.6&&lo>-141&&lo<-52&&la<84?'ca':'us');
-     if(loc!==guess)setLoc(loc,'geolocation_granted');
-   },function(){},{timeout:4000});}
-  }).catch(function(){});
+ document.querySelectorAll('select[name=insert]').forEach(function(x){x.value=guess});
+ if(!saved&&!force){
+   var sugg=akpDetectLoc();
+   mrEvent('location_suggested',{location:'any',suggested:sugg,source:'auto_detect',timezone:tz});
+   akpShowSuggest(sugg);
+   if(navigator.permissions&&navigator.geolocation){
+     navigator.permissions.query({name:'geolocation'}).then(function(st){
+       if(st.state==='granted'){navigator.geolocation.getCurrentPosition(function(pos){
+         var la=pos.coords.latitude, lo=pos.coords.longitude;
+         var loc=(la>41.6&&la<57&&lo>-95.2&&lo<-74)?'on':(la>41.6&&lo>-141&&lo<-52&&la<84?'ca':'us');
+         if(loc!==sugg)akpShowSuggest(loc);
+       },function(){},{timeout:4000});}
+     }).catch(function(){});
+   }
  }
+ if(force&&force!==saved)setLoc(force,'page');
 }
 function mrEmail(form,type){
  var email=(form.email&&form.email.value||'').trim();
@@ -106,41 +121,39 @@ function mrEmail(form,type){
  var done=document.getElementById(type==='notify'?'notify-done':'email-done');
  var s,b;
  if(type==='notify'){
-  if(!province){alert('Please enter your province so we notify you for the right place.');if(form.province)form.province.focus();return false;}
+  if(!province){alert('Please enter your province, state, or country so we notify you for the right place.');if(form.province)form.province.focus();return false;}
   try{sessionStorage.setItem('akp_province',province);}catch(e){}
   mrEvent('province_notify_signup',{method:'mailto',form_type:'province_notify',location:'ca',province:province});
-  s=encodeURIComponent('ADHD Kids Pack notify me at launch ('+province+')');
-  b=encodeURIComponent('Please notify me when ADHD Kids Pack launches in '+province+'. My email is '+email+'. Location: Other province ('+province+').');
+  s=encodeURIComponent('ADHD Kids Pack local insert notify ('+province+')');
+  b=encodeURIComponent('Please notify me when a local letter insert is ready for '+province+'. I understand the universal core pack is available now. My email is '+email+'. Location: Elsewhere ('+province+').');
  }else{
-  var loc=mrLoc(),label=mrLocLabel(loc,loc==='ca'?province:'');
-  mrEvent('email_signup',{method:'mailto',form_type:'free_sample',location:loc});
+  var loc=(form.insert&&form.insert.value)||mrLoc();
+  var place=(form.place&&form.place.value||'').trim();
+  var label=mrLocLabel(loc,loc==='ca'?(place||province):'');
+  mrEvent('email_signup',{method:'mailto',form_type:'free_sample',location:loc,insert:loc});
   s=encodeURIComponent('ADHD Kids Pack free sample ('+label+')');
-  b=encodeURIComponent('Please send me the free sample checklist and letter. My email is '+email+'. Location: '+label+'.');
+  b=encodeURIComponent('Please send me the free sample: universal checklist plus the '+label+' letter insert. My email is '+email+'. Location: '+label+'.');
  }
  if(done)done.style.display='block';
  window.location.href='mailto:support@adhdkidspack.com?subject='+s+'&body='+b;
  return false;
 }
-function mrCheckout(){mrEvent('checkout_started',{value:29,currency:'USD'});gtag('event','begin_checkout',{currency:'USD',value:29,items:[{item_id:'adhd-kids-pack',item_name:'ADHD Kids Pack',price:29,quantity:1}]});return true;}
+function mrCheckout(form){var loc=mrLoc();try{if(form&&form.custom)form.custom.value='adhd_kids_pack_'+loc;}catch(e){}mrEvent('checkout_started',{location:loc,insert:loc,value:29,currency:'USD'});gtag('event','begin_checkout',{currency:'USD',value:29,items:[{item_id:'adhd-kids-pack',item_name:'ADHD Kids Pack',price:29,quantity:1}]});return true;}
 function mrCopy(id){var t=document.getElementById(id);t.select();document.execCommand('copy');mrEvent('sample_downloaded',{method:'copy'});alert('Copied. Paste it into your email or document and edit before sending.');}
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Product","name":"ADHD Kids Pack","description":"School meeting and assessment prep pack for parents. Letters, log, checklist, agenda, tracker.","image":"https://adhdkidspack.com/og.svg","offers":{"@type":"Offer","price":"29","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://adhdkidspack.com/#buy"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a diagnosis first?","acceptedAnswer":{"@type":"Answer","text":"No. You can ask the school in writing for help and evaluation before any diagnosis."}},{"@type":"Question","name":"Do you store my child's information?","acceptedAnswer":{"@type":"Answer","text":"No. Free tools run in your browser only and store nothing."}},{"@type":"Question","name":"Is this legal or medical advice?","acceptedAnswer":{"@type":"Answer","text":"No. Educational information and templates you edit."}}]}]}</script></head>
 <body><div class="wrap">
-<header class="top"><div class="logo">ADHD Kids <span>Pack</span></div><div class="loc-switch" role="group" aria-label="Choose your location"><button data-locbtn="us" onclick="setLoc('us')">🇺🇸 United States</button><button data-locbtn="on" onclick="setLoc('on')">🇨🇦 Ontario</button><button data-locbtn="ca" onclick="setLoc('ca')">Other province</button></div></header>
+<header class="top"><div class="logo">ADHD Kids <span>Pack</span></div><div class="loc-switch" role="group" aria-label="Choose your location"><button data-locbtn="any" onclick="setLoc('any')">🌍 Everywhere</button><button data-locbtn="us" onclick="setLoc('us')">🇺🇸 US</button><button data-locbtn="on" onclick="setLoc('on')">🇨🇦 Ontario</button><button data-locbtn="ca" onclick="setLoc('ca')">Elsewhere</button></div></header>
 <script>initLoc();mrEvent('pack_viewed',{page_type:'landing'});</script>
 
 <section class="hero"><div class="grid" style="align-items:center"><div>
 <div class="eyebrow">For parents, in plain English</div>
 <h1>Walk into the school meeting prepared.</h1>
-<p class="lede" data-loc="us">The school meeting is coming. Or you want help for your child at school and do not know where to start. You do not need a diagnosis to ask in writing. We show you what to say, what to bring, and what to ask.</p>
-<p class="lede" data-loc="on">The school meeting is coming. Or you want help for your child at school and the waitlist is long. You do not need a diagnosis to ask in writing. We show you what to say, what to bring, and what to ask.</p>
+<p class="lede">The school meeting is coming. Or you want help for your child at school and do not know where to start. You do not need a diagnosis to ask in writing. 90% of this works in any school, anywhere. Only the letter changes by place, and we handle that at the letter step.</p>
 <p><a class="cta" href="#free">Get the free sample</a> <a class="cta ghost" href="#buy">See the $29 pack</a></p>
 <p style="color:#CBD6EA;font-size:14px">Free tools first. No signup to try them.</p>
 </div>
-<div class="preview"><h4>📋 Your meeting folder, done</h4><ul class="check">
-<li data-loc="us">IEP evaluation request letter, dated</li><li data-loc="us">504 accommodations checklist</li>
-<li data-loc="on">IPRC request letter to the principal</li><li data-loc="on">IEP meeting questions, in order</li>
-<li>14-day observation log</li><li>Teacher-input request email</li><li>Paper-trail tracker</li></ul>
+<div class="preview"><h4>📋 Your meeting folder, done</h4><ul class="check"><li>14-day observation log</li><li>Meeting questions, in order</li><li>Accommodation ideas menu</li><li>Teacher-input request email</li><li>Paper-trail tracker</li><li><strong>Plus your letter insert:</strong> US, Ontario, or generic anywhere</li></ul>
 <p class="small">Preview of what is inside. Edit every template yourself.</p></div>
 </div></section>
 
@@ -161,13 +174,23 @@ function mrCopy(id){var t=document.getElementById(id);t.select();document.execCo
 <li><strong>At the meeting:</strong> ask in order, write down names and promises.</li>
 <li><strong>After:</strong> send the follow-up letter so nothing gets lost.</li></ul></div>
 <div class="grid">
-<div class="card"><h3>This is for you if</h3><ul class="check"><li>School says wait, you want to act now</li><li>You freeze in meetings and forget your questions</li><li>You do not know the words schools use</li><li data-loc="us">You heard IEP or 504 and want it in plain English</li><li data-loc="on">You heard IPRC or IEP and want it in plain English</li></ul></div>
+<div class="card"><h3>This is for you if</h3><ul class="check"><li>School says wait, you want to act now</li><li>You freeze in meetings and forget your questions</li><li>You do not know the words schools use</li><li>You heard school jargon and want it in plain English</li></ul></div>
 <div class="card"><h3>This is not</h3><ul class="check"><li>A diagnosis or treatment</li><li>Legal advice or a lawyer</li><li>A guarantee the school says yes</li><li>Anything that stores your child's records</li></ul></div>
 </div>
 <div class="note" data-loc="us"><strong>Plain words first:</strong> an <strong>IEP</strong> is a written plan for special education help. A <strong>504 plan</strong> is a written list of classroom supports, like extra time or breaks. You ask for an evaluation in writing to start either one.</div>
 <div class="note" data-loc="on"><strong>Plain words first:</strong> an <strong>IPRC</strong> is the Ontario meeting that decides if your child is identified for special education. An <strong>IEP</strong> is the written plan for help at school. A written request to the principal starts the process.</div>
-<h2 id="free">Start free, <span data-loc="us">US path</span><span data-loc="on">Ontario path</span></h2>
-<p>Showing only your location. Wrong place? Switch at the top.</p>
+<div class="note" data-loc="any"><strong>Plain words first:</strong> schools everywhere use different names for the same idea: a written plan for help, and a meeting to decide it. Start with the universal tools below. Pick your place only when you get to the letter.</div>
+<div class="note" data-loc="ca"><strong>You are not turned away.</strong> The core pack, checklist, log, questions, and generic letter work where you live. Only the local legal names and timelines differ, so we give you a generic letter with blanks for your local terms, and we will tell you when a specific insert for your place is ready.</div>
+<h2 id="free">Start free, anywhere</h2>
+<p>The core tools work in every school. Location only matters for the letter, so that is the only place we ask.</p>
+<div class="grid">
+<div class="card"><h3>🧭 ADHD signal check</h3><p>3 minutes. Low, moderate, or strong signal, plus next steps. Not a diagnosis.</p><p><a class="cta alt" href="adhd-test/">Take the free check</a></p></div>
+<div class="card"><h3>✅ Meeting prep checklist</h3><p>What to bring, what to ask, in order. Print it and walk in calm.</p><p><a class="cta alt" href="meeting-prep-checklist/">Build my checklist free</a></p></div>
+<div class="card"><h3>✉️ School help letter, anywhere</h3><p>Generic dated letter asking for evaluation and support, with blanks for your local process name.</p><p><a class="cta alt" href="school-help-letter/">Write my letter free</a></p></div>
+<div class="card"><h3>📋 Observation log sample</h3><p>Two lines a day for 14 days. Specific examples beat general worry.</p><p><a class="cta alt" href="#sample">Get the free sample</a></p></div>
+</div>
+<h3>Now the letter insert for your place</h3>
+<p data-loc="any">Pick the one that matches your school. Not sure, or somewhere else? Use the generic letter above. It works.</p>
 <div class="grid">
 <div class="card" data-loc="us"><h3>✉️ IEP evaluation request letter</h3><p>Fill in the blanks, copy, send. A dated written request starts your paper trail.</p><p><a class="cta alt" href="iep-request-letter-adhd/">Write my letter free</a></p></div>
 <div class="card" data-loc="us"><h3>✅ 504 accommodations checklist</h3><p>Plain-English menu to tick, print, and bring. Know what to ask for.</p><p><a class="cta alt" href="504-accommodations-adhd/">Build my checklist free</a></p></div>
@@ -175,36 +198,33 @@ function mrCopy(id){var t=document.getElementById(id);t.select();document.execCo
 <div class="card" data-loc="on"><h3>✅ While you wait in Ontario</h3><p>Supports to ask for now, observation log, and what to bring to assessment. Inside the pack, with a free sample below.</p><p><a class="cta alt" href="#sample">Get the free sample</a></p></div>
 </div>
 
-<div class="card" data-loc="ca"><h3>🇨🇦 Other provinces coming soon</h3><p>School processes differ by province, so we are building each one properly instead of guessing. Tell us your province and email, and we will notify you at launch. No child data, ever.</p>
-<form data-form-type="notify" onsubmit="return mrEmail(this,'notify')"><label for="notify-province">Province</label><input type="text" id="notify-province" name="province" required placeholder="e.g. British Columbia" autocomplete="address-level1" oninput="sessionStorage.setItem('akp_province',this.value)"><label for="notify-email">Your email</label><input type="email" id="notify-email" name="email" required placeholder="you@example.com" autocomplete="email"><p><button class="cta" type="submit">Notify me at launch</button></p></form><p id="notify-done" style="display:none"><strong>Almost done:</strong> press send in your email app and we will notify you when your province launches.</p></div>
-<div class="card"><h3>🧭 Not sure yet? Free ADHD signal check</h3><p>3 minutes, plain English. Low, moderate, or strong signal, plus next steps. Preliminary only, not a diagnosis. Stores nothing.</p><p><a class="cta alt" href="adhd-test/">Take the free check</a></p></div>
+<div class="card" data-loc="ca"><h3>🌍 Elsewhere? Start now, local insert later</h3><p>Use the generic school help letter and the full universal pack today. Tell us your province, state, or country and we will email you when a specific letter insert for your place is ready. That is the only part still coming.</p><p><a class="cta alt" href="school-help-letter/">Write the generic letter free</a> <a class="cta alt" href="#buy">See the $29 pack</a></p>
+<form data-form-type="notify" onsubmit="return mrEmail(this,'notify')"><label for="notify-province">Province, state, or country</label><input type="text" id="notify-province" name="province" required placeholder="e.g. British Columbia, Texas, UK" autocomplete="address-level1" oninput="sessionStorage.setItem('akp_province',this.value)"><label for="notify-email">Your email</label><input type="email" id="notify-email" name="email" required placeholder="you@example.com" autocomplete="email"><p><button class="cta" type="submit">Tell me when my insert is ready</button></p></form><p id="notify-done" style="display:none"><strong>Almost done:</strong> press send in your email app and we will notify you when your local insert is ready.</p></div>
 <div class="card" id="sample"><h3>Free sample first</h3>
-<p data-loc="us">Get the 504 accommodation checklist and IEP request letter free.</p>
-<p data-loc="on">Get the Ontario accommodation checklist and IPRC request letter free.</p>
+<p>Get the universal meeting checklist and log sample, plus the letter insert for your place.</p>
 <p>Enter your email, we open a pre-filled email to us. Press send, we reply with the sample. We never ask for your child's name or records.</p>
-<form data-form-type="sample" onsubmit="return mrEmail(this,'sample')"><label for="email">Your email</label><input type="email" id="email" name="email" required placeholder="you@example.com" autocomplete="email">
+<form data-form-type="sample" onsubmit="return mrEmail(this,'sample')"><label for="insert">Letter insert</label><select id="insert" name="insert"><option value="any">Everywhere (universal + generic letter)</option><option value="us">United States (IEP / 504)</option><option value="on">Ontario (IPRC / IEP)</option><option value="ca">Elsewhere (generic letter)</option></select><label for="place">Province, state, or country (only if elsewhere)</label><input type="text" id="place" name="place" placeholder="e.g. British Columbia"><label for="email">Your email</label><input type="email" id="email" name="email" required placeholder="you@example.com" autocomplete="email">
 <p><button class="cta" type="submit">Email me the free sample</button></p></form>
 <p id="email-done" style="display:none"><strong>Almost done:</strong> press send in your email app and we reply with the sample.</p></div>
 
 <h2>How it works</h2><div class="grid">
-<div class="card"><h3>1. Pick your location</h3><p>US or Ontario. You only see your school system, your letters, your timelines.</p></div>
+<div class="card"><h3>1. Start anywhere</h3><p>Log, checklist, questions, and signal check work in any school. Pick your place only for the letter.</p></div>
 <div class="card"><h3>2. Fill, copy, send</h3><p>Templates run in your browser. Nothing you type is stored or sent to us.</p></div>
 <div class="card"><h3>3. Bring the folder</h3><p>Dated log, specific requests, questions in order. Calm, clear, prepared.</p></div>
 <div class="card"><h3>4. Track every promise</h3><p>Paper-trail tracker for dates, names, and what the school agreed to.</p></div></div>
 
-<h2 id="buy">The full pack</h2><div class="note" data-loc="ca"><strong>Your province is not live yet.</strong> The pack below is the US/Ontario version. Join the notify list above instead of buying the wrong province.</div>
+<h2 id="buy">The full pack: one core, your insert</h2><div class="note"><strong>Works where you live.</strong> About 90% is the universal core: log, teacher email, accommodation menu, agenda, tracker, while-you-wait guide. The other 10% is a letter insert. US and Ontario inserts are ready. Elsewhere, you get the generic letter with local-term blanks, and we email you the specific insert free when it is ready. No dead ends, no wrong-province trap.</div>
 <div class="card"><p class="price">$29 <span class="small">USD, one time. No subscription.</span></p>
 <ul class="check">
 <li>14-day dated observation log, the evidence schools actually read</li>
 <li>Teacher-input request email that gets replies</li>
-<li data-loc="us">US letters: IEP evaluation, 504 meeting request, follow-up if you hear nothing</li>
-<li data-loc="on">Ontario letters: IPRC request, IEP meeting request, follow-up if you hear nothing</li>
+<li><strong>Your letter insert:</strong> US (IEP evaluation, 504 meeting), Ontario (IPRC, IEP meeting), or generic anywhere letter, plus follow-up if you hear nothing</li>
 <li>Accommodation menu with plain-English explanations</li>
 <li>Meeting agenda and questions to ask, in order</li>
 <li>What to bring to the assessment checklist</li>
 <li>Paper-trail tracker</li>
 <li>While-you-wait guide: supports to ask for before any diagnosis</li></ul>
-<form action="https://www.paypal.com/cgi-bin/webscr" method="post" onsubmit="return mrCheckout()">
+<form action="https://www.paypal.com/cgi-bin/webscr" method="post" onsubmit="return mrCheckout(this)">
 <input type="hidden" name="cmd" value="_xclick"><input type="hidden" name="business" value="joeydeluca@hotmail.com">
 <input type="hidden" name="item_name" value="ADHD Kids Pack - School Meeting + Assessment Prep">
 <input type="hidden" name="item_number" value="adhd-kids-pack"><input type="hidden" name="amount" value="29.00">
@@ -218,18 +238,19 @@ function mrCopy(id){var t=document.getElementById(id);t.select();document.execCo
 <details><summary>Do I need a diagnosis first?</summary><p>No. You can ask the school in writing for help and evaluation before any diagnosis. That is the whole point of the free letter.</p></details>
 <details><summary>What if there is no meeting yet?</summary><p>Send the letter. That is how you get a meeting and start the clock.</p></details>
 <details><summary>Do you store my child's information?</summary><p>No. Free tools generate text in your browser only. The pack is printable templates. We never ask for your child's name, school, or records.</p></details>
-<details><summary>Why do I only see US or Ontario?</summary><p>Because the school systems are different. Pick your location at the top and you get only the letters and steps that apply to you. Switch any time.</p></details>
+<details><summary>I do not live in the US or Ontario. Can I still use this?</summary><p>Yes. About 90% is location-free: the log, checklist, questions, accommodation ideas, teacher email, and tracker work in any school. Only the letter uses local names and timelines. Elsewhere you get a generic letter with blanks for your local terms, and we email you a specific insert free when yours is ready.</p></details>
+<details><summary>Why ask my location at all?</summary><p>Only for the letter. School systems use different names and deadlines for the same request. We suggest a place from your browser, you confirm or ignore it, and the core never changes.</p></details>
 <details><summary>Is this legal or medical advice?</summary><p>No. Educational information and templates you edit. For a dispute, talk to a local advocate or lawyer.</p></details>
 <details><summary>How do I get the pack after paying?</summary><p>By email to your PayPal email within 24 hours. Not arrived? Email support@adhdkidspack.com with your receipt.</p></details>
 <details><summary>What if it does not help?</summary><p>14-day money-back guarantee. Email us, we refund, no questions.</p></details>
 
 <div class="card noprint"><h3>Share this with a parent who needs it</h3><p>
-<a class="cta alt" target="_blank" rel="noopener" onclick="mrEvent('share',{method:'pinterest'})" href="https://pinterest.com/pin/create/button/?url=https://adhdkidspack.com/%3Futm_source%3Dpinterest%26utm_medium%3Dsocial%26utm_campaign%3Dshare&media=https://adhdkidspack.com/og.svg&description=The%20school%20meeting%20is%20coming.%20Free%20letter%20and%20checklist%20in%202%20minutes,%20no%20diagnosis%20needed%20to%20ask%20in%20writing.%20US%20or%20Ontario%20path.%20$29%20pack,%20no%20account,%20stores%20no%20child%20data.">Pin it</a>
+<a class="cta alt" target="_blank" rel="noopener" onclick="mrEvent('share',{method:'pinterest'})" href="https://pinterest.com/pin/create/button/?url=https://adhdkidspack.com/%3Futm_source%3Dpinterest%26utm_medium%3Dsocial%26utm_campaign%3Dshare&media=https://adhdkidspack.com/og.svg&description=The%20school%20meeting%20is%20coming.%20Free%20letter%20and%20checklist%20in%202%20minutes,%20no%20diagnosis%20needed%20to%20ask%20in%20writing.%20Works%20everywhere%2C%20with%20US%20and%20Ontario%20letter%20inserts.%20$29%20pack,%20no%20account,%20stores%20no%20child%20data.">Pin it</a>
 <a class="cta alt" target="_blank" rel="noopener" onclick="mrEvent('share',{method:'facebook'})" href="https://www.facebook.com/sharer/sharer.php?u=https://adhdkidspack.com/%3Futm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dshare">Facebook</a>
 <a class="cta alt" target="_blank" rel="noopener" onclick="mrEvent('share',{method:'x'})" href="https://twitter.com/intent/tweet?text=ADHD%20Kids%20Pack:%20Walk%20Into%20the%20School%20Meeting%20Prepared&url=https://adhdkidspack.com/%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dshare">X</a>
 <button class="cta alt" onclick="navigator.clipboard&&navigator.clipboard.writeText('https://adhdkidspack.com/?utm_source=copy&utm_medium=social&utm_campaign=share');mrEvent('share',{method:'copy'});alert('Link copied')">Copy link</button></p></div>
 <footer><p><strong>ADHD Kids Pack</strong> is educational information and fill-in templates. Not medical advice, not legal advice, not a diagnosis or treatment. Processes vary by state, province, district, and board.</p>
-<nav class="pages"><a href="./">The pack</a><a href="adhd-test/">ADHD signal check</a><span data-loc="us"><a href="iep-request-letter-adhd/">IEP letter</a><a href="504-accommodations-adhd/">504 checklist</a></span><span data-loc="on"><a href="iprc-request-letter-ontario/">IPRC letter</a></span></nav>
+<nav class="pages"><a href="./">The pack</a><a href="adhd-test/">ADHD signal check</a><a href="meeting-prep-checklist/">Meeting checklist</a><a href="school-help-letter/">School help letter</a><a href="iep-request-letter-adhd/">US IEP letter</a><a href="504-accommodations-adhd/">US 504 checklist</a><a href="iprc-request-letter-ontario/">Ontario IPRC letter</a></nav>
 <p>Questions or refunds: support@adhdkidspack.com</p></footer>
 </div>
 <div class="sticky"><b>Free sample, then $29 pack</b><a class="cta" href="#buy">Get prepared</a></div>

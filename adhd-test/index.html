@@ -43,8 +43,9 @@ details{background:#fff;border:1px solid #E8DFC9;border-radius:14px;padding:16px
 footer{border-top:1px solid #E8DFC9;margin-top:36px;padding-top:16px;font-size:13px;color:var(--mut)}
 nav.pages a{margin-right:12px;font-weight:700;color:var(--navy)}
 .acc label{font-weight:400;display:flex;gap:10px}.acc input{width:18px;height:18px;flex:none}
-[data-loc]{display:none}body.loc-us [data-loc="us"],body.loc-on [data-loc="on"],body.loc-ca [data-loc="ca"]{display:block}
-body.loc-us span[data-loc="us"],body.loc-on span[data-loc="on"],body.loc-ca span[data-loc="ca"]{display:inline}
+[data-loc]{display:none}body.loc-us [data-loc="us"],body.loc-on [data-loc="on"],body.loc-ca [data-loc="ca"],body.loc-any [data-loc="any"],[data-loc="any"]{display:block}
+body.loc-us span[data-loc="us"],body.loc-on span[data-loc="on"],body.loc-ca span[data-loc="ca"],span[data-loc="any"]{display:inline}
+.loc-suggest{background:#fff;border:1px solid #E8DFC9;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:14px}.loc-suggest button{margin-left:8px;padding:6px 12px;border-radius:999px;border:2px solid var(--navy);background:#fff;font-weight:800;cursor:pointer;color:var(--navy)}
 @media print{.sticky,header.top,footer,.noprint{display:none}body{background:#fff}}
 /*contrast-fix*/body,p,li,h1,h2,h3,h4,label,summary,details,.card,.note,.q,.trust span{color:var(--ink)}.hero,.hero p,.hero h1,.hero li{color:#fff}.hero .lede{color:#E7ECF5}.small,footer{color:#3F4C63}input,textarea,select{color:#1B2A4A;background:#fff}a{color:#8A5200}.hero a.cta{color:var(--navy)!important}.sticky b{color:#fff}
 </style>
@@ -80,35 +81,49 @@ function mrLoc(){
  if(akpEffectiveLoc)return akpEffectiveLoc;
  var saved=akpSavedLoc();
  if(saved){akpEffectiveLoc=saved;return saved;}
- try{var m=(document.body&&document.body.className||'').match(/\bloc-(us|on|ca)\b/);if(m){akpEffectiveLoc=m[1];return m[1];}}catch(e){}
- akpEffectiveLoc=akpDetectLoc();
+ try{var m=(document.body&&document.body.className||'').match(/\bloc-(any|us|on|ca)\b/);if(m){akpEffectiveLoc=m[1];return m[1];}}catch(e){}
+ akpEffectiveLoc='any';
  return akpEffectiveLoc;
 }
 function mrLocLabel(loc,province){
  if(loc==='on')return 'Ontario';
- if(loc==='ca')return province?'Other province ('+province+')':'Other province';
+ if(loc==='ca')return province?'Elsewhere ('+province+')':'Elsewhere';
+ if(loc==='any')return 'Everywhere (universal core)';
  return 'US';
 }
 function mrEvent(name,extra){var d={product:'adhd_kids_pack',page:location.pathname,location:mrLoc()};['utm_source','utm_medium','utm_campaign'].forEach(function(k){var v=sessionStorage.getItem('mr_'+k);if(v)d[k]=v;});if(extra)for(var k in extra)d[k]=extra[k];gtag('event',name,d);}
-function setLoc(loc,src){akpEffectiveLoc=loc;try{localStorage.setItem('akp_loc_v2',loc);}catch(e){}document.body.className='loc-'+loc;document.querySelectorAll('.loc-switch button').forEach(function(b){b.classList.toggle('on',b.dataset.locbtn===loc)});mrEvent('location_selected',{location:loc,source:src||'switcher'});}
+function setLoc(loc,src){akpEffectiveLoc=loc;try{localStorage.setItem('akp_loc_v2',loc);}catch(e){}document.body.className='loc-'+loc;document.querySelectorAll('.loc-switch button').forEach(function(b){b.classList.toggle('on',b.dataset.locbtn===loc)});var sg=document.getElementById('loc-suggest');if(sg)sg.style.display='none';document.querySelectorAll('select[name=insert]').forEach(function(x){x.value=loc});mrEvent('location_selected',{location:loc,source:src||'switcher'});}
+function akpShowSuggest(sugg){
+ if(!sugg||sugg==='any')return;
+ var label=sugg==='on'?'Ontario':(sugg==='ca'?'outside Ontario':'the United States');
+ var el=document.getElementById('loc-suggest');
+ if(!el){el=document.createElement('div');el.id='loc-suggest';el.className='loc-suggest noprint';var h=document.querySelector('header.top');if(h&&h.parentNode)h.parentNode.insertBefore(el,h.nextSibling);}
+ el.innerHTML='Looks like you may be in <strong>'+label+'</strong>. The core pack works everywhere. Want the '+label+' letter insert shown first? <button onclick="setLoc(\''+sugg+'\',\'suggestion\')">Yes, show it</button><button onclick="this.parentNode.style.display=\'none\'">Stay everywhere</button>';
+ el.style.display='block';
+}
 function initLoc(force){
  var saved=akpSavedLoc();
  var tz='';try{tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').toLowerCase();}catch(e){}
- var guess=force||saved||akpDetectLoc();
+ var guess=force||saved||'any';
  akpEffectiveLoc=guess;
  document.body.className='loc-'+guess;
  document.querySelectorAll('.loc-switch button').forEach(function(b){b.classList.toggle('on',b.dataset.locbtn===guess)});
- if(!saved&&!force)mrEvent('location_selected',{location:guess,source:'auto_detect',timezone:tz});
- if(force&&force!==saved)setLoc(force,'page');
- if(!saved&&!force&&navigator.permissions&&navigator.geolocation){
-  navigator.permissions.query({name:'geolocation'}).then(function(st){
-   if(st.state==='granted'){navigator.geolocation.getCurrentPosition(function(pos){
-     var la=pos.coords.latitude, lo=pos.coords.longitude;
-     var loc=(la>41.6&&la<57&&lo>-95.2&&lo<-74)?'on':(la>41.6&&lo>-141&&lo<-52&&la<84?'ca':'us');
-     if(loc!==guess)setLoc(loc,'geolocation_granted');
-   },function(){},{timeout:4000});}
-  }).catch(function(){});
+ document.querySelectorAll('select[name=insert]').forEach(function(x){x.value=guess});
+ if(!saved&&!force){
+   var sugg=akpDetectLoc();
+   mrEvent('location_suggested',{location:'any',suggested:sugg,source:'auto_detect',timezone:tz});
+   akpShowSuggest(sugg);
+   if(navigator.permissions&&navigator.geolocation){
+     navigator.permissions.query({name:'geolocation'}).then(function(st){
+       if(st.state==='granted'){navigator.geolocation.getCurrentPosition(function(pos){
+         var la=pos.coords.latitude, lo=pos.coords.longitude;
+         var loc=(la>41.6&&la<57&&lo>-95.2&&lo<-74)?'on':(la>41.6&&lo>-141&&lo<-52&&la<84?'ca':'us');
+         if(loc!==sugg)akpShowSuggest(loc);
+       },function(){},{timeout:4000});}
+     }).catch(function(){});
+   }
  }
+ if(force&&force!==saved)setLoc(force,'page');
 }
 function mrEmail(form,type){
  var email=(form.email&&form.email.value||'').trim();
@@ -121,27 +136,29 @@ function mrEmail(form,type){
  var done=document.getElementById(type==='notify'?'notify-done':'email-done');
  var s,b;
  if(type==='notify'){
-  if(!province){alert('Please enter your province so we notify you for the right place.');if(form.province)form.province.focus();return false;}
+  if(!province){alert('Please enter your province, state, or country so we notify you for the right place.');if(form.province)form.province.focus();return false;}
   try{sessionStorage.setItem('akp_province',province);}catch(e){}
   mrEvent('province_notify_signup',{method:'mailto',form_type:'province_notify',location:'ca',province:province});
-  s=encodeURIComponent('ADHD Kids Pack notify me at launch ('+province+')');
-  b=encodeURIComponent('Please notify me when ADHD Kids Pack launches in '+province+'. My email is '+email+'. Location: Other province ('+province+').');
+  s=encodeURIComponent('ADHD Kids Pack local insert notify ('+province+')');
+  b=encodeURIComponent('Please notify me when a local letter insert is ready for '+province+'. I understand the universal core pack is available now. My email is '+email+'. Location: Elsewhere ('+province+').');
  }else{
-  var loc=mrLoc(),label=mrLocLabel(loc,loc==='ca'?province:'');
-  mrEvent('email_signup',{method:'mailto',form_type:'free_sample',location:loc});
+  var loc=(form.insert&&form.insert.value)||mrLoc();
+  var place=(form.place&&form.place.value||'').trim();
+  var label=mrLocLabel(loc,loc==='ca'?(place||province):'');
+  mrEvent('email_signup',{method:'mailto',form_type:'free_sample',location:loc,insert:loc});
   s=encodeURIComponent('ADHD Kids Pack free sample ('+label+')');
-  b=encodeURIComponent('Please send me the free sample checklist and letter. My email is '+email+'. Location: '+label+'.');
+  b=encodeURIComponent('Please send me the free sample: universal checklist plus the '+label+' letter insert. My email is '+email+'. Location: '+label+'.');
  }
  if(done)done.style.display='block';
  window.location.href='mailto:support@adhdkidspack.com?subject='+s+'&body='+b;
  return false;
 }
-function mrCheckout(){mrEvent('checkout_started',{value:29,currency:'USD'});gtag('event','begin_checkout',{currency:'USD',value:29,items:[{item_id:'adhd-kids-pack',item_name:'ADHD Kids Pack',price:29,quantity:1}]});return true;}
+function mrCheckout(form){var loc=mrLoc();try{if(form&&form.custom)form.custom.value='adhd_kids_pack_'+loc;}catch(e){}mrEvent('checkout_started',{location:loc,insert:loc,value:29,currency:'USD'});gtag('event','begin_checkout',{currency:'USD',value:29,items:[{item_id:'adhd-kids-pack',item_name:'ADHD Kids Pack',price:29,quantity:1}]});return true;}
 function mrCopy(id){var t=document.getElementById(id);t.select();document.execCommand('copy');mrEvent('sample_downloaded',{method:'copy'});alert('Copied. Paste it into your email or document and edit before sending.');}
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this ADHD test a diagnosis?","acceptedAnswer":{"@type":"Answer","text":"No. It is a preliminary parent signal check only. Only a qualified clinician who evaluates your child can diagnose ADHD."}},{"@type":"Question","name":"What ages is this for?","acceptedAnswer":{"@type":"Answer","text":"Parents of children roughly 4 to 17. Results for ages 4 to 5 need extra caution because many behaviors are typical at that age."}},{"@type":"Question","name":"Do you store my answers?","acceptedAnswer":{"@type":"Answer","text":"No. Scoring runs in your browser. Answers are not sent to us or to analytics."}},{"@type":"Question","name":"What if the signal is strong?","acceptedAnswer":{"@type":"Answer","text":"Book a visit with your child's doctor and ask the school in writing for evaluation or support. You do not need a diagnosis to ask the school."}}]}</script>
 </head><body><div class="wrap">
-<header class="top"><div class="logo">ADHD Kids <span>Pack</span></div><div class="loc-switch" role="group" aria-label="Choose your location"><button data-locbtn="us" onclick="setLoc('us')">🇺🇸 United States</button><button data-locbtn="on" onclick="setLoc('on')">🇨🇦 Ontario</button><button data-locbtn="ca" onclick="setLoc('ca')">Other province</button></div></header>
+<header class="top"><div class="logo">ADHD Kids <span>Pack</span></div><div class="loc-switch" role="group" aria-label="Choose your location"><button data-locbtn="any" onclick="setLoc('any')">🌍 Everywhere</button><button data-locbtn="us" onclick="setLoc('us')">🇺🇸 US</button><button data-locbtn="on" onclick="setLoc('on')">🇨🇦 Ontario</button><button data-locbtn="ca" onclick="setLoc('ca')">Elsewhere</button></div></header>
 <script>initLoc();mrEvent('pack_viewed',{page_type:'screener'});</script>
 
 <section class="hero"><div class="eyebrow">Free · 3 minutes · No account</div>
@@ -227,7 +244,7 @@ function mrCopy(id){var t=document.getElementById(id);t.select();document.execCo
 <button class="cta alt" onclick="navigator.clipboard&&navigator.clipboard.writeText('https://adhdkidspack.com/adhd-test/?utm_source=copy&utm_medium=social&utm_campaign=screener');mrEvent('share',{method:'copy',page_type:'screener'});alert('Link copied')">Copy link</button></p></div>
 
 <footer><p><strong>ADHD Kids Pack</strong> is educational information and fill-in templates. This check is a preliminary signal only: not a diagnosis, not medical advice, not legal advice. Talk to your child's doctor and school.</p>
-<nav class="pages"><a href="../">The pack</a><span data-loc="us"><a href="../iep-request-letter-adhd/">IEP letter</a><a href="../504-accommodations-adhd/">504 checklist</a></span><span data-loc="on"><a href="../iprc-request-letter-ontario/">IPRC letter</a></span></nav>
+<nav class="pages"><a href="../">The pack</a><a href="../adhd-test/">ADHD signal check</a><a href="../meeting-prep-checklist/">Meeting checklist</a><a href="../school-help-letter/">School help letter</a><span data-loc="us"><a href="../iep-request-letter-adhd/">IEP letter</a><a href="../504-accommodations-adhd/">504 checklist</a></span><span data-loc="on"><a href="../iprc-request-letter-ontario/">IPRC letter</a></span></nav>
 <p>Questions or refunds: support@adhdkidspack.com</p></footer>
 </div>
 <div class="sticky"><b>Free signal check, then next steps</b><a class="cta" href="#test">Start free</a></div>
@@ -276,12 +293,14 @@ function progress(){
 }
 function domain(prefix){var often=0,sum=0;for(var i=0;i<9;i++){var v=+document.querySelector('input[name='+prefix+i+']:checked').value;sum+=v;if(v>=2)often++;}return{often:often,sum:sum};}
 function nextSteps(level){
- var loc=mrLoc()||'us';
+ var loc=mrLoc()||'any';
  var school = loc==='on'
   ? '<li><a href="../iprc-request-letter-ontario/">Write the free IPRC request letter</a> to the principal. That starts the Ontario process in writing.</li>'
   : loc==='ca'
-  ? '<li>Your province pack is coming soon. <a href="../#sample">Join the notify list</a> and still ask your school in writing what evaluation and supports exist.</li>'
-  : '<li><a href="../iep-request-letter-adhd/">Write the free IEP evaluation request letter</a> and tick the <a href="../504-accommodations-adhd/">504 checklist</a>.</li>';
+  ? '<li>Use the <a href="../school-help-letter/">generic school help letter</a> now, and ask your school in writing what evaluation and supports exist locally. The universal pack works where you live.</li>'
+  : loc==='us'
+  ? '<li><a href="../iep-request-letter-adhd/">Write the free IEP evaluation request letter</a> and tick the <a href="../504-accommodations-adhd/">504 checklist</a>.</li>'
+  : '<li>Write the <a href="../school-help-letter/">generic school help letter</a> now. In the US use the <a href="../iep-request-letter-adhd/">IEP letter</a>, in Ontario the <a href="../iprc-request-letter-ontario/">IPRC letter</a>.</li>';
  if(level==='low')return '<ul class="check"><li>Ask the teacher: “What do you see with focus, energy, and finishing work?”</li><li>Keep a simple dated log for 2 weeks if you are still worried.</li>'+school+'<li>Recheck in a few months, or sooner if school or home gets harder.</li></ul>';
  return '<ul class="check"><li>Book your child\'s doctor. Bring this summary, report cards, and teacher input.</li><li>Start the 14-day dated log today. Two lines a day is enough.</li>'+school+'<li>Ask the school what supports can start now, before any diagnosis.</li></ul>';
 }
