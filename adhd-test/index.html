@@ -380,7 +380,7 @@ function scoreTest(e){
  '<h3>What to do next</h3>'+nextSteps(level)+
  '<div class="grid noprint"><div class="card"><h3>Free sample</h3><p>Letter and checklist for your location, in 2 minutes.</p><p><a class="cta alt" href="../#sample">Get the free sample</a></p></div>'+
  '<div class="card"><h3>Full pack, $29 once</h3><p>Observation log, teacher email, letters, meeting questions, tracker.</p><p><a class="cta" href="../#buy">See the $29 pack</a></p></div></div>'+
- '<label class="noprint">Copy this summary for the doctor or school (no name, nothing stored)</label><textarea class="letter noprint" id="summary" style="min-height:180px" oninput="document.getElementById(\'summary-print\').textContent=this.value">'+summary+'</textarea>'+
+ '<label class="noprint" for="summary">Copy this summary for the doctor or school (no name, nothing stored)</label><textarea class="letter noprint" id="summary" style="min-height:180px" oninput="document.getElementById(\'summary-print\').textContent=this.value">'+summary+'</textarea>'+
  '<div id="summary-print" aria-hidden="true">'+summary+'</div>'+
  '<p class="noprint"><button class="cta alt" type="button" onclick="mrCopy(\'summary\')">Copy summary</button> <button class="cta alt" type="button" onclick="window.print()">Print result</button></p>'+
  '<p class="small">Preliminary signal only, not a diagnosis or medical advice. If you are worried, ask anyway. A checklist never overrules a parent or a clinician.</p></div>';

@@ -174,14 +174,13 @@ function akpFitLetter(){var t=document.getElementById('letter');if(!t)return;t.s
 <p class="lede">A short, dated, written request asking your school to evaluate your child and discuss support. Fill in the blanks, including what your local process is called if you know it. If you do not know, leave it blank and ask the school to tell you in writing. That question is part of the letter.</p>
 <div class="note">Template only, not legal advice. Names and timelines differ by place. In the US, use the <a href="../iep-request-letter-adhd/">US IEP letter</a>. In Ontario, use the <a href="../iprc-request-letter-ontario/">Ontario IPRC letter</a>. Everywhere else, this letter starts the same paper trail.</div>
 <div class="card">
-<label>Your name</label><input type="text" id="parent" placeholder="Jane Smith">
-<label>Child's first name</label><input type="text" id="child" placeholder="Alex">
-<label>Grade / year</label><input type="text" id="grade" placeholder="Grade 3">
-<label>School name</label><input type="text" id="school" placeholder="Lincoln Elementary">
-<label>Your province, state, or country</label><input type="text" id="place" placeholder="e.g. British Columbia">
-<label>Local process name, if you know it (optional)</label><input type="text" id="process" placeholder="e.g. IEP, IPRC, SEN support, learning support plan">
-<label>What you are seeing (2 to 3 plain examples)</label>
-<textarea id="examples" rows="3" placeholder="Homework takes 2 hours with constant redirection. Teacher reports unfinished classwork most days. Loses materials weekly."></textarea>
+<label for="parent">Your name</label><input type="text" id="parent" placeholder="Jane Smith">
+<label for="child">Child's first name</label><input type="text" id="child" placeholder="Alex">
+<label for="grade">Grade / year</label><input type="text" id="grade" placeholder="Grade 3">
+<label for="school">School name</label><input type="text" id="school" placeholder="Lincoln Elementary">
+<label for="place">Your province, state, or country</label><input type="text" id="place" placeholder="e.g. British Columbia">
+<label for="process">Local process name, if you know it (optional)</label><input type="text" id="process" placeholder="e.g. IEP, IPRC, SEN support, learning support plan">
+<label for="examples">What you are seeing (2 to 3 plain examples)</label><textarea id="examples" rows="3" placeholder="Homework takes 2 hours with constant redirection. Teacher reports unfinished classwork most days. Loses materials weekly."></textarea>
 <p><button class="cta" onclick="genLetter()">Generate my letter</button></p>
 <label for="letter">Your letter (edit before sending)</label><textarea class="letter" id="letter" aria-label="Your letter, edit before sending"></textarea>
 <p class="noprint"><button class="cta alt" onclick="mrCopy('letter')">Copy letter</button>

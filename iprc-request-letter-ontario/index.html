@@ -209,12 +209,11 @@ function akpFitLetter(){var t=document.getElementById('letter');if(!t)return;t.s
 <p class="lede">In Ontario, a written request to the principal starts the IPRC process. The board must respond with an acknowledgement, a parent guide, and an approximate meeting time. Fill this in, copy it, and keep a dated copy.</p>
 <div class="note">Template only, not legal advice. Ontario does not identify ADHD on its own in this process, and your child can get an IEP (a written help plan) without it. Ask the school about both. Processes vary by board.</div>
 <div class="card">
-<label>Your name</label><input type="text" id="parent" placeholder="Jane Smith">
-<label>Child's first name</label><input type="text" id="child" placeholder="Alex">
-<label>Grade</label><input type="text" id="grade" placeholder="Grade 3">
-<label>School name</label><input type="text" id="school" placeholder="Lincoln Public School">
-<label>What you are seeing (2 to 3 plain examples)</label>
-<textarea id="examples" rows="3" placeholder="Unfinished classwork most days. Homework takes 2 hours. Teacher reports constant redirection needed."></textarea>
+<label for="parent">Your name</label><input type="text" id="parent" placeholder="Jane Smith">
+<label for="child">Child's first name</label><input type="text" id="child" placeholder="Alex">
+<label for="grade">Grade</label><input type="text" id="grade" placeholder="Grade 3">
+<label for="school">School name</label><input type="text" id="school" placeholder="Lincoln Public School">
+<label for="examples">What you are seeing (2 to 3 plain examples)</label><textarea id="examples" rows="3" placeholder="Unfinished classwork most days. Homework takes 2 hours. Teacher reports constant redirection needed."></textarea>
 <p><button class="cta" onclick="genIprc()">Generate my letter</button></p>
 <label for="letter">Your letter (edit before sending)</label><textarea class="letter" id="letter" aria-label="Your letter, edit before sending"></textarea>
 <p class="noprint"><button class="cta alt" onclick="mrCopy('letter')">Copy letter</button>
