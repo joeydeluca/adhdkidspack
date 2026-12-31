@@ -60,33 +60,77 @@ body.loc-us span[data-loc="us"],body.loc-on span[data-loc="on"],body.loc-ca span
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());gtag('config','G-J7N62H3L1K');
 (function(){var p=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign'].forEach(function(k){if(p.get(k))sessionStorage.setItem('mr_'+k,p.get(k));});})();
-function mrLoc(){return localStorage.getItem('akp_loc_v2')||''}
+var akpEffectiveLoc='';
+function akpSavedLoc(){try{return localStorage.getItem('akp_loc_v2')||''}catch(e){return ''}}
+function akpDetectLoc(){
+ var tz='',langs='';
+ try{tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').toLowerCase();}catch(e){}
+ try{langs=(navigator.languages||[navigator.language||'']).join(',').toLowerCase();}catch(e){}
+ if(/toronto|thunder_bay/.test(tz))return 'on';
+ if(/vancouver|edmonton|winnipeg|halifax|st_johns|regina|whitehorse|yellowknife|iqaluit|moncton|blanc-sablon|creston|dawson|inuvik|rankin|resolute|swift_current|fort_nelson/.test(tz))return 'ca';
+ if(langs.indexOf('en-ca')>-1||langs.indexOf('fr-ca')>-1)return 'ca';
+ return 'us';
+}
+function mrLoc(){
+ if(akpEffectiveLoc)return akpEffectiveLoc;
+ var saved=akpSavedLoc();
+ if(saved){akpEffectiveLoc=saved;return saved;}
+ try{var m=(document.body&&document.body.className||'').match(/\bloc-(us|on|ca)\b/);if(m){akpEffectiveLoc=m[1];return m[1];}}catch(e){}
+ akpEffectiveLoc=akpDetectLoc();
+ return akpEffectiveLoc;
+}
+function mrLocLabel(loc,province){
+ if(loc==='on')return 'Ontario';
+ if(loc==='ca')return province?'Other province ('+province+')':'Other province';
+ return 'US';
+}
 function mrEvent(name,extra){var d={product:'adhd_kids_pack',page:location.pathname,location:mrLoc()};['utm_source','utm_medium','utm_campaign'].forEach(function(k){var v=sessionStorage.getItem('mr_'+k);if(v)d[k]=v;});if(extra)for(var k in extra)d[k]=extra[k];gtag('event',name,d);}
-function setLoc(loc,src){localStorage.setItem('akp_loc_v2',loc);document.body.className='loc-'+loc;document.querySelectorAll('.loc-switch button').forEach(function(b){b.classList.toggle('on',b.dataset.locbtn===loc)});mrEvent('location_selected',{location:loc,source:src||'switcher'});}
+function setLoc(loc,src){akpEffectiveLoc=loc;try{localStorage.setItem('akp_loc_v2',loc);}catch(e){}document.body.className='loc-'+loc;document.querySelectorAll('.loc-switch button').forEach(function(b){b.classList.toggle('on',b.dataset.locbtn===loc)});mrEvent('location_selected',{location:loc,source:src||'switcher'});}
 function initLoc(force){
- var saved=mrLoc(), tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').toLowerCase(), langs=(navigator.languages||[navigator.language||'']).join(',').toLowerCase();
- var guess='us';
- if(/toronto|thunder_bay/.test(tz)) guess='on';
- else if(/vancouver|edmonton|winnipeg|halifax|st_johns|regina|whitehorse|yellowknife|iqaluit|moncton|blanc-sablon|creston|dawson|inuvik|rankin|resolute|swift_current|fort_nelson/.test(tz)) guess='ca';
- else if(langs.indexOf('en-ca')>-1||langs.indexOf('fr-ca')>-1) guess='ca';
- guess=force||saved||guess;
+ var saved=akpSavedLoc();
+ var tz='';try{tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').toLowerCase();}catch(e){}
+ var guess=force||saved||akpDetectLoc();
+ akpEffectiveLoc=guess;
  document.body.className='loc-'+guess;
  document.querySelectorAll('.loc-switch button').forEach(function(b){b.classList.toggle('on',b.dataset.locbtn===guess)});
  if(!saved&&!force)mrEvent('location_selected',{location:guess,source:'auto_detect',timezone:tz});
  if(force&&force!==saved)setLoc(force,'page');
- // Optional accuracy: only if permission already granted, never prompt on load
  if(!saved&&!force&&navigator.permissions&&navigator.geolocation){
   navigator.permissions.query({name:'geolocation'}).then(function(st){
    if(st.state==='granted'){navigator.geolocation.getCurrentPosition(function(pos){
      var la=pos.coords.latitude, lo=pos.coords.longitude;
-     // Rough Ontario box; Canada outside Ontario -> ca; else us
      var loc=(la>41.6&&la<57&&lo>-95.2&&lo<-74)?'on':(la>41.6&&lo>-141&&lo<-52&&la<84?'ca':'us');
      if(loc!==guess)setLoc(loc,'geolocation_granted');
    },function(){},{timeout:4000});}
   }).catch(function(){});
  }
 }
-function mrEmail(form){var email=form.email.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){alert('Please enter a valid email address.');return false;}mrEvent('email_signup',{method:'mailto'});var s=encodeURIComponent('ADHD Kids Pack free sample ('+(mrLoc()==='on'?'Ontario':mrLoc()==='ca'?'Other province':'US')+')');var b=encodeURIComponent('Please send me the free sample checklist and letter. My email is '+email+'. Location: '+(mrLoc()==='on'?'Ontario':mrLoc()==='ca'?'Other province':'US')+'.');document.getElementById('email-done').style.display='block';window.location.href='mailto:support@adhdkidspack.com?subject='+s+'&body='+b;return false;}
+function mrEmail(form,type){
+ var email=(form.email&&form.email.value||'').trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){alert('Please enter a valid email address.');return false;}
+ type=type||(form.dataset&&form.dataset.formType)||(form.province?'notify':'sample');
+ var province='';
+ if(form.province)province=form.province.value.trim();
+ if(!province){try{province=sessionStorage.getItem('akp_province')||'';}catch(e){}}
+ province=province.trim();
+ var done=document.getElementById(type==='notify'?'notify-done':'email-done');
+ var s,b;
+ if(type==='notify'){
+  if(!province){alert('Please enter your province so we notify you for the right place.');if(form.province)form.province.focus();return false;}
+  try{sessionStorage.setItem('akp_province',province);}catch(e){}
+  mrEvent('province_notify_signup',{method:'mailto',form_type:'province_notify',location:'ca',province:province});
+  s=encodeURIComponent('ADHD Kids Pack notify me at launch ('+province+')');
+  b=encodeURIComponent('Please notify me when ADHD Kids Pack launches in '+province+'. My email is '+email+'. Location: Other province ('+province+').');
+ }else{
+  var loc=mrLoc(),label=mrLocLabel(loc,loc==='ca'?province:'');
+  mrEvent('email_signup',{method:'mailto',form_type:'free_sample',location:loc});
+  s=encodeURIComponent('ADHD Kids Pack free sample ('+label+')');
+  b=encodeURIComponent('Please send me the free sample checklist and letter. My email is '+email+'. Location: '+label+'.');
+ }
+ if(done)done.style.display='block';
+ window.location.href='mailto:support@adhdkidspack.com?subject='+s+'&body='+b;
+ return false;
+}
 function mrCheckout(){mrEvent('checkout_started',{value:29,currency:'USD'});gtag('event','begin_checkout',{currency:'USD',value:29,items:[{item_id:'adhd-kids-pack',item_name:'ADHD Kids Pack',price:29,quantity:1}]});return true;}
 function mrCopy(id){var t=document.getElementById(id);t.select();document.execCommand('copy');mrEvent('sample_downloaded',{method:'copy'});alert('Copied. Paste it into your email or document and edit before sending.');}
 </script>
