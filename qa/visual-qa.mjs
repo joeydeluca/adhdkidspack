@@ -173,7 +173,7 @@ async function main() {
     // QA only; cert validity is verified separately with curl/system CA.
     ...(authProxy ? ['--ignore-certificate-errors'] : []),
     ...(proxyArg ? ['--proxy-server=' + proxyArg] : []),
-    '--remote-debugging-port=0', '--user-data-dir=/tmp/akp-qa-chrome', 'about:blank'],
+    '--remote-debugging-port=0', '--user-data-dir=/tmp/akp-qa-chrome-' + process.pid, 'about:blank'],
     { stdio: ['ignore', 'pipe', 'pipe'] });
   const wsUrl = await new Promise((resolve, reject) => {
     let buf = '';
@@ -207,6 +207,8 @@ async function main() {
   const { result: { targetId } } = await send('Target.createTarget', { url: 'about:blank' });
   const { result: { sessionId } } = await send('Target.attachToTarget', { targetId, flatten: true });
   await send('Page.enable', {}, sessionId);
+  await send('Network.enable', {}, sessionId);
+  await send('Network.setCacheDisabled', { cacheDisabled: true }, sessionId);
   await send('Runtime.enable', {}, sessionId);
   const runs = [];
   const jobs = [];
