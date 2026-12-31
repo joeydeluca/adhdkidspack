@@ -24,6 +24,9 @@ h1{font-size:40px;line-height:1.08;margin:10px 0}h2{font-size:27px;margin:34px 0
 .cta{display:inline-block;background:var(--amber);color:var(--navy)!important;text-decoration:none;font-weight:900;padding:16px 24px;border-radius:12px;font-size:17px;border:0;cursor:pointer}
 .cta.alt{background:#fff;color:var(--navy)!important;border:2px solid var(--navy)}
 .cta.ghost{background:transparent;color:#fff!important;border:2px solid #fff}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 18px}
+.hero-actions .cta{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:15px 24px;line-height:1.2;text-align:center}
+@media(max-width:700px){.hero-actions{flex-direction:column;gap:12px}.hero-actions .cta{width:100%;padding:16px 20px}}
 .trust{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.trust span{background:#fff;border:1px solid #E8DFC9;border-radius:999px;padding:8px 13px;font-weight:700;font-size:14px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.grid{grid-template-columns:1fr}h1{font-size:33px}}
 .card{background:#fff;border:1px solid #E8DFC9;border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 6px 24px rgba(27,42,74,.06)}
@@ -180,7 +183,7 @@ function mrCopy(id){var t=document.getElementById(id);t.select();document.execCo
 <div class="eyebrow">For parents, in plain English</div>
 <h1>Walk into the school meeting prepared.</h1>
 <p class="lede">The school meeting is coming. Or you want help for your child at school and do not know where to start. You do not need a diagnosis to ask in writing. 90% of this works in any school, anywhere. Only the letter changes by place, and we handle that at the letter step.</p>
-<p><a class="cta" href="#free">Get the free sample</a> <a class="cta ghost" href="#buy">See the $29 pack</a></p>
+<div class="hero-actions"><a class="cta" href="#free">Get the free sample</a><a class="cta ghost" href="#buy">See the $29 pack</a></div>
 <p style="color:#CBD6EA;font-size:14px">Free tools first. No signup to try them.</p>
 </div>
 <div class="preview"><h4>📋 Your meeting folder, done</h4><ul class="check"><li>14-day observation log</li><li>Meeting questions, in order</li><li>Classroom support ideas</li><li>Teacher-input request email</li><li>Paper-trail tracker</li><li><strong>Plus the right letter for your place:</strong> US, Ontario, or anywhere else</li></ul>
