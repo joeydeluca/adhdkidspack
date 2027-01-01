@@ -222,11 +222,11 @@ function akpFitLetter(){var t=document.getElementById('letter');if(!t)return;t.s
 <script>
 function genIprc(){
  var d=new Date().toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric'});
- var parent=document.getElementById('parent').value||'[Your name]';
- var child=document.getElementById('child').value||'[Child first name]';
- var grade=document.getElementById('grade').value||'[grade]';
- var school=document.getElementById('school').value||'[school name]';
- var ex=document.getElementById('examples').value||'[Brief examples of what you are seeing.]';
+ var parent=document.getElementById('parent').value.trim()||'[Your name]';
+ var child=document.getElementById('child').value.trim()||'[Child first name]';
+ var grade=document.getElementById('grade').value.trim()||'[grade]';
+ var school=document.getElementById('school').value.trim()||'[school name]';
+ var ex=document.getElementById('examples').value.trim()||'[Brief examples of what you are seeing.]';
  document.getElementById('letter').value=d+"\n\nDear Principal, "+school+",\n\nI am writing to request an Identification, Placement and Review Committee (IPRC) meeting for my child, "+child+", in "+grade+". I am concerned that attention and executive-function difficulties, consistent with ADHD, are affecting "+child+"'s learning.\n\nExamples: "+ex+"\n\nPlease send me the parent guide and the approximate date for the IPRC meeting. I would also like to discuss what supports and accommodations can be put in place through an IEP while we wait.\n\nThank you for your help.\n\nSincerely,\n"+parent;
  akpFitLetter();mrEvent('sample_downloaded',{method:'generate_iprc'});
 }

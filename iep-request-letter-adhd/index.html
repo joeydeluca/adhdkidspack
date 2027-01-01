@@ -222,11 +222,11 @@ function akpFitLetter(){var t=document.getElementById('letter');if(!t)return;t.s
 <script>
 function genIep(){
  var d=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
- var parent=document.getElementById('parent').value||'[Your name]';
- var child=document.getElementById('child').value||'[Child first name]';
- var grade=document.getElementById('grade').value||'[grade]';
- var school=document.getElementById('school').value||'[school name]';
- var ex=document.getElementById('examples').value||'[Brief examples of what you are seeing at home and hearing from school.]';
+ var parent=document.getElementById('parent').value.trim()||'[Your name]';
+ var child=document.getElementById('child').value.trim()||'[Child first name]';
+ var grade=document.getElementById('grade').value.trim()||'[grade]';
+ var school=document.getElementById('school').value.trim()||'[school name]';
+ var ex=document.getElementById('examples').value.trim()||'[Brief examples of what you are seeing at home and hearing from school.]';
  document.getElementById('letter').value=d+"\n\nDear Principal and Special Education Team at "+school+",\n\nI am writing to request a full evaluation for special education services for my child, "+child+", who is in "+grade+". I am concerned that attention and executive-function difficulties, consistent with ADHD, are affecting "+child+"'s learning.\n\nExamples: "+ex+"\n\nPlease evaluate in all areas of suspected disability, including attention, executive function, academic achievement, and social-emotional functioning. Please send me the consent form and let me know the timeline for completing the evaluation.\n\nThank you for your help. I look forward to working with the team.\n\nSincerely,\n"+parent;
  akpFitLetter();mrEvent('sample_downloaded',{method:'generate_iep'});
 }
